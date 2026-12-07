@@ -146,11 +146,16 @@ let manifest = nexus_interface::MANIFEST;   // was include_str!("../../interface
 let theme = nexus_interface::THEME;         // was include_str!("../../interface/theme.toml")
 let scenario = nexus_interface::scenarios::LIVE_PARTIAL;
 let by_name = nexus_interface::scenarios::get("live-partial");
+let any_scenario = nexus_interface::scenarios::get("foo.json");
+let all_scenarios = nexus_interface::scenarios::ALL;
 ```
 
-`scenarios` exposes `LIVE_PARTIAL`, `MANAGER_BARGE_IN`, `MANAGER_LIVE_SILENCE`,
-`PROVIDER_USAGE`, `RECORDER_VIEW`, `TERMINAL_EVIDENCE`, an `ALL` list and
-`get(name)` (accepts a stem or a file name). `dictation_fx` is the shared
+`scenarios` exposes the named constants `LIVE_PARTIAL`, `MANAGER_BARGE_IN`,
+`MANAGER_LIVE_SILENCE`, `PROVIDER_USAGE`, `RECORDER_VIEW` and
+`TERMINAL_EVIDENCE`, plus `ALL` containing every `scenarios/*.json` file sorted
+by filename. `get(name)` looks up any scenario by stem or filename (for example,
+`get("mermaid")` or `get("mermaid.json")`). New JSON files are picked up at build
+time. `dictation_fx` is the shared
 microphone ribbon module (`nexus_interface::dictation_fx`). The crate has no
 runtime dependencies and builds with `cargo test`.
 
