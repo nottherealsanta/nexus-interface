@@ -1,0 +1,13 @@
+[package]
+name = "nexus-interface"
+version = "0.10.0"
+edition = "2021"
+rust-version = "1.85"
+description = "Shared Nexus interface data: command manifest, theme, scenarios and dictation effects"
+license = "UNLICENSED"
+repository = "https://github.com/nottherealsanta/nexus-interface"
+publish = false
+
+[lib]
+name = "nexus_interface"
+path = "src/lib.rs"

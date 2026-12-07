@@ -1,13 +1,24 @@
 #!/usr/bin/env python3
 """Validate interface/manifest.toml. Stdlib only, Python 3.11+.
 
-Usage: python3 interface/check_manifest.py [path/to/manifest.toml]
+Usage: python3 check_manifest.py [path/to/manifest.toml] [--client-root DIR ...]
+
+Client sources are scanned to check that every used string key is defined and
+every defined key is used. By default the scan looks for the Prime layout's
+sibling `nexus-tui/src`, `nexus-nsh/src` and `nexus-rune/src` under the parent
+of the manifest's directory. Set `NEXUS_CLIENT_ROOTS` to a path-separated list
+of source directories (or repeat `--client-root`) to point the check elsewhere.
+Missing client roots are skipped with a note, so this also runs standalone.
 """
+import argparse
+import os
 import sys
 import tomllib
 import re
 from collections import defaultdict
 from pathlib import Path
+
+CLIENT_DIRS = ("nexus-tui/src", "nexus-nsh/src", "nexus-rune/src")
 
 SECTION_ORDER = [
     "appearance", "providers", "agents", "tools", "workers", "browser", "mcp",
@@ -28,7 +39,7 @@ USE_RE = re.compile(r"\b(?:ui_text|uiText)\(\s*\"([^\"]+)\"")
 USE_COND_RE = re.compile(r"\b(?:ui_text|uiText)\(\s*[^\"\n]*?\"([a-z][a-z0-9_.]*)\"\s*:\s*\"([a-z][a-z0-9_.]*)\"")
 
 
-def check_strings(m: dict, path: Path, err) -> None:
+def check_strings(m: dict, path: Path, err, roots: list[Path]) -> None:
     """[strings]: dotted lower-case keys, well-formed placeholders, every key a client uses defined."""
     strings = m.get("strings", {})
     for key, text in strings.items():
@@ -40,12 +51,18 @@ def check_strings(m: dict, path: Path, err) -> None:
         stripped = PLACEHOLDER_RE.sub("", text)
         if "{" in stripped or "}" in stripped:
             err(f"strings.{key}: malformed placeholder in {text!r}")
-    root = path.resolve().parent.parent
+    existing = [r for r in roots if r.is_dir()]
+    for r in roots:
+        if not r.is_dir():
+            print(f"note: client root {r} not found; skipping it")
+    if not existing:
+        print("note: no client sources found; skipping string usage checks")
+        return
     used: set[str] = set()
     literals: set[str] = set()
-    for base, exts in (("nexus-tui/src", {".rs"}), ("nexus-nsh/src", {".ts", ".tsx"}), ("nexus-rune/src", {".rs"})):
-        for f in (root / base).rglob("*") if (root / base).is_dir() else []:
-            if f.suffix in exts and "gen" not in f.relative_to(root / base).parts:
+    for root in existing:
+        for f in root.rglob("*"):
+            if f.suffix in {".rs", ".ts", ".tsx"} and "gen" not in f.relative_to(root).parts:
                 src = f.read_text()
                 used.update(USE_RE.findall(src))
                 literals.update(k for k in strings if f'"{k}"' in src)
@@ -54,8 +71,11 @@ def check_strings(m: dict, path: Path, err) -> None:
     for key in sorted(used):
         if key not in strings:
             err(f"strings: key {key!r} is used by a client but not defined")
-    for key in sorted(set(strings) - literals):
-        err(f"strings.{key}: defined but no client uses it")
+    if len(existing) == len(roots):
+        for key in sorted(set(strings) - literals):
+            err(f"strings.{key}: defined but no client uses it")
+    else:
+        print("note: not every client root was found; skipping unused-string checks")
 
 
 STEP_KINDS = {"info", "provider", "agents", "search", "browser", "done"}
@@ -114,8 +134,28 @@ def check_onboarding(m: dict, ids: dict, err) -> None:
             err(f"onboarding: missing {req}")
 
 
+def client_roots(path: Path, extra: list[Path]) -> list[Path]:
+    if extra:
+        return extra
+    env = os.environ.get("NEXUS_CLIENT_ROOTS")
+    if env:
+        return [Path(p) for p in env.split(os.pathsep) if p]
+    base = path.resolve().parent.parent
+    return [base / d for d in CLIENT_DIRS]
+
+
 def main() -> int:
-    path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).with_name("manifest.toml")
+    parser = argparse.ArgumentParser(description="Validate the Nexus interface manifest.")
+    parser.add_argument("path", nargs="?", type=Path, default=Path(__file__).with_name("manifest.toml"))
+    parser.add_argument(
+        "--client-root",
+        action="append",
+        default=[],
+        type=Path,
+        help="client source directory to scan; repeatable (default: sibling client dirs)",
+    )
+    args = parser.parse_args()
+    path = args.path
     with path.open("rb") as f:
         m = tomllib.load(f)
     errs: list[str] = []
@@ -324,7 +364,7 @@ def main() -> int:
         err("navigation.waiting_card.position must be above_composer")
 
     check_onboarding(m, ids, err)
-    check_strings(m, path, err)
+    check_strings(m, path, err, client_roots(path, args.client_root))
 
     if errs:
         print(f"{path}: {len(errs)} problem(s)")
