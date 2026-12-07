@@ -13,6 +13,14 @@ Validate after every edit:
 python3 interface/check_manifest.py     # stdlib only, Python 3.11+
 ```
 
+In the standalone [`nexus-interface`](https://github.com/nottherealsanta/nexus-interface)
+repository the same check runs from the repository root as
+`python3 check_manifest.py`. The check scans sibling client sources
+(`nexus-tui/src`, `nexus-nsh/src`, `nexus-rune/src`) to verify `[strings]` usage.
+Point it elsewhere with `NEXUS_CLIENT_ROOTS=/path/to/tui/src:/path/to/rune/src`
+or repeated `--client-root` arguments; missing client roots are skipped with a
+note.
+
 The check covers unique command ids and slash names (aliases included), no key
 conflict within one `key_context` per client, `when` terms from the vocabulary,
 placements, categories and statuses, the exact settings section order, unique
@@ -129,11 +137,31 @@ Every command bound to `esc` has `key_context = "escape_chain"` and must be the
 
 ## How clients consume it
 
-- **TUI:** `include_str!("../../interface/manifest.toml")` parsed with `serde` and
-  `toml` at startup, into a command registry (palette, slash completion, key
-  hints, availability) and the settings and navigation trees. `theme.toml` is
-  embedded the same way. Generated code is not needed. A unit test runs the same
+This directory is also the Rust crate `nexus-interface`. It exposes the shared
+files as `include_str!` constants so a client does not use a relative path into
+the monorepo:
+
+```rust
+let manifest = nexus_interface::MANIFEST;   // was include_str!("../../interface/manifest.toml")
+let theme = nexus_interface::THEME;         // was include_str!("../../interface/theme.toml")
+let scenario = nexus_interface::scenarios::LIVE_PARTIAL;
+let by_name = nexus_interface::scenarios::get("live-partial");
+```
+
+`scenarios` exposes `LIVE_PARTIAL`, `MANAGER_BARGE_IN`, `MANAGER_LIVE_SILENCE`,
+`PROVIDER_USAGE`, `RECORDER_VIEW`, `TERMINAL_EVIDENCE`, an `ALL` list and
+`get(name)` (accepts a stem or a file name). `dictation_fx` is the shared
+microphone ribbon module (`nexus_interface::dictation_fx`). The crate has no
+runtime dependencies and builds with `cargo test`.
+
+- **TUI:** `nexus_interface::MANIFEST` and `nexus_interface::THEME` parsed with
+  `serde` and `toml` at startup, into a command registry (palette, slash
+  completion, key hints, availability) and the settings and navigation trees.
+  Generated code is not needed. A unit test runs the same
   invariants as the checker.
+- **Rune:** `nexus_interface::MANIFEST` and `nexus_interface::THEME` read the
+  same way; the shared dictation ribbon comes from
+  `nexus_interface::dictation_fx` instead of a `#[path]` include.
 - **NSH:** `nexus-nsh/scripts/gen.py` converts this file and `theme.toml` into
   `src/gen/manifest.ts`, `src/gen/theme.ts` and `gen/theme.json` at build time.
   The app imports those; ids and labels are never copied by hand.
@@ -159,3 +187,18 @@ Every command bound to `esc` has `key_context = "escape_chain"` and must be the
 - Add a command or row by appending in its intended position; do not reorder
   shared rows without a ledger note.
 - Labels and notes may be edited freely; ids may not.
+
+## Part of Nexus
+
+This repository is a component composed by
+[Nexus Prime](https://github.com/nottherealsanta/nexus), which includes it as a
+submodule at `interface/` and wires it into the TUI, Rune and NSH clients. It
+builds and checks standalone:
+
+```sh
+python3 check_manifest.py
+python3 check_theme.py
+cargo test
+cargo clippy --all-targets -- -D warnings
+cargo fmt --check
+```
