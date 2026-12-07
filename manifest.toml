@@ -583,6 +583,16 @@ clients = "both"
 note = "Whether the browser tools can run here, and which browser they will use. They need uvx and Nexus Chromium (or a Chrome, Chromium or Edge installed on Core's machine)."
 
 [[settings.section.row]]
+id = "browser.engine"
+label = "Browser engine"
+kind = "choice"
+scope = "core"
+clients = "both"
+options = ["auto", "cef", "chrome-for-testing", "system"]
+default = "auto"
+note = "The agent's Nexus browser: auto (CEF when installed, then Chrome for Testing, then a system browser), cef (live Rune pane), chrome-for-testing, or a system Chrome/Chromium/Edge (screenshot pane). An explicit engine that is not installed is a clear error, never a silent fallback."
+
+[[settings.section.row]]
 id = "browser.always_allow_user"
 label = "Always allow your browser"
 kind = "toggle"
