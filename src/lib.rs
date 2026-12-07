@@ -4,7 +4,8 @@
 //! A client replaces `include_str!("../../interface/manifest.toml")` with
 //! [`MANIFEST`], `include_str!("../../interface/theme.toml")` with [`THEME`], and
 //! a scenario include with the matching [`scenarios`] constant or
-//! [`scenarios::get`].
+//! [`scenarios::get`]. The scenario module exposes named constants for common
+//! cases and [`scenarios::ALL`] / [`scenarios::get`] for every JSON scenario.
 
 /// The command, settings and navigation manifest (`manifest.toml`).
 pub const MANIFEST: &str = include_str!("../manifest.toml");
@@ -27,15 +28,7 @@ pub mod scenarios {
     /// Terminal evidence rendering after a command finishes.
     pub const TERMINAL_EVIDENCE: &str = include_str!("../scenarios/terminal-evidence.json");
 
-    /// Every exposed scenario, keyed by its file stem (without `.json`).
-    pub const ALL: &[(&str, &str)] = &[
-        ("live-partial", LIVE_PARTIAL),
-        ("manager-barge-in", MANAGER_BARGE_IN),
-        ("manager-live-silence", MANAGER_LIVE_SILENCE),
-        ("provider-usage", PROVIDER_USAGE),
-        ("recorder-view", RECORDER_VIEW),
-        ("terminal-evidence", TERMINAL_EVIDENCE),
-    ];
+    include!(concat!(env!("OUT_DIR"), "/scenarios.rs"));
 
     /// Look up a scenario by file stem or file name (`"live-partial"` or
     /// `"live-partial.json"`).
@@ -69,5 +62,21 @@ mod tests {
             Some(scenarios::LIVE_PARTIAL)
         );
         assert_eq!(scenarios::get("missing"), None);
+    }
+
+    #[test]
+    fn all_scenarios_are_exposed() {
+        let scenario_count = std::fs::read_dir(concat!(env!("CARGO_MANIFEST_DIR"), "/scenarios"))
+            .unwrap()
+            .filter_map(Result::ok)
+            .filter(|entry| {
+                entry
+                    .path()
+                    .extension()
+                    .is_some_and(|extension| extension == "json")
+            })
+            .count();
+        assert_eq!(scenarios::ALL.len(), scenario_count);
+        assert!(scenarios::get("mermaid").is_some());
     }
 }
