@@ -766,7 +766,7 @@ kind = "toggle"
 scope = "client"
 clients = "both"
 default = true
-note = "Double-tap either Option key to start or stop dictation; hold it to talk and let go to keep the words. Option with another key is never dictation. The TUI needs a terminal with the kitty keyboard protocol (Ghostty, kitty, WezTerm, iTerm2). On by default."
+note = "Double-tap either Option key to start or stop dictation; hold it to talk and let go to keep the words. Option with another key is never dictation. The TUI needs a terminal with the kitty keyboard protocol (Ghostty, kitty, WezTerm, iTerm2), and while this is on those terminals cannot type Option-composed characters, dead keys or most IME text in the TUI; turn it off to get them back. On by default."
 
 [[settings.section]]
 id = "manager"
