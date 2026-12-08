@@ -160,7 +160,7 @@ note = "Toast or banner with focus dismisses (it stays in the notifications draw
 id = "dictation"
 when = ["dictation.recording"]
 action = "voice.dictate"
-note = "Stop dictation and insert the final transcript into the draft without sending or interrupting. Typing in the composer also stops dictation and keeps the words. Overlays take Esc first."
+note = "Cancel dictation: stop the microphone and discard the live and final transcript, leaving the draft as the user typed it. Any other key in the composer stops dictation and keeps the words (Enter also sends). Overlays take Esc first."
 
 [[keymap.escape]]
 id = "interrupt"
@@ -2951,7 +2951,7 @@ leader = ["v"]
 key_context = "composer"
 when = ["always"]
 placement = ["composer", "palette"]
-note = "Ctrl+X V is also available in both clients, and holding Ctrl+Space dictates until released (desktop and web only). Transcribes into editable composer text and never sends by itself. Enter finishes and sends; other keypresses or paste stop recording and keep the transcript in the draft."
+note = "Ctrl+X V is also available in both clients, and holding Ctrl+Space dictates until released (desktop and web only). Transcribes into editable composer text and never sends by itself. Enter finishes and sends; Esc cancels and discards the transcript; any other keypress or paste stops recording and keeps the transcript in the draft."
 
 [[command]]
 id = "composer.slash_menu"
