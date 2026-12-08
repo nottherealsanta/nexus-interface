@@ -760,13 +760,13 @@ command = "voice.remove_tts"
 note = "Deletes the downloaded text-to-speech model to free disk space. Spoken replies stop until you download it again."
 
 [[settings.section.row]]
-id = "dictation.push_to_talk"
-label = "Push-to-talk key"
-kind = "keymap"
+id = "dictation.option_key"
+label = "Option key dictation"
+kind = "toggle"
 scope = "client"
 clients = "both"
-command = "voice.dictate"
-note = "The key you hold to dictate into the composer; release to keep the words. Change it here."
+default = true
+note = "Double-tap either Option key to start or stop dictation; hold it to talk and let go to keep the words. Option with another key is never dictation. The TUI needs a terminal with the kitty keyboard protocol (Ghostty, kitty, WezTerm, iTerm2). On by default."
 
 [[settings.section]]
 id = "manager"
@@ -2951,7 +2951,7 @@ leader = ["v"]
 key_context = "composer"
 when = ["always"]
 placement = ["composer", "palette"]
-note = "Ctrl+X V is also available in both clients, and holding Ctrl+Space dictates until released (desktop and web only). Transcribes into editable composer text and never sends by itself. Enter finishes and sends; Esc cancels and discards the transcript; any other keypress or paste stops recording and keeps the transcript in the draft."
+note = "Ctrl+X V is also available in both clients. Double-tapping either Option key toggles dictation and holding it is push-to-talk (Settings › Dictation › Option key dictation). Transcribes into editable composer text and never sends by itself. Enter finishes and sends; Esc cancels and discards the transcript; any other keypress or paste stops recording and keeps the transcript in the draft."
 
 [[command]]
 id = "composer.slash_menu"
