@@ -398,7 +398,7 @@ Dictation, Keybindings, Notifications, About.
 | ST12 | Agents: default root agent (write) | API ready | `GET/PATCH /api/config` | `defaults.agent` |
 | ST13 | Tools: defaults for new sessions | API ready | `GET/PATCH /api/config` | `tools.disabled` |
 | ST14 | Skills: discovered, sources, diagnostics, defaults | Core work | 11a Skills | |
-| ST15 | MCP: servers, enabled defaults, status, tools, connect/disconnect/retry (browser-use runs `browser_exec` / `browser_screenshot`, not an MCP default) | Core work | 11a MCP, `nexus-browser/` | |
+| ST15 | MCP: servers, enabled defaults, status, tools, connect/disconnect/retry (browser-use runs `browser_exec` / `browser_screenshot`, not an MCP default) | Core work | 11a MCP, `docs/tools.md` (browser tools) | |
 | ST16 | Context: handoff threshold percentage | Core work | 12a Compaction as handoff | |
 | ST17 | Dictation: engine, language, push-to-talk key | Client only | | Capture exists in both clients (`voice.dictate`); engine, language and key settings are still deferred |
 | ST18 | Keybindings: command list with editable keys | Client only | | |
