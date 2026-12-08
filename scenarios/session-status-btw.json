@@ -3,8 +3,10 @@
     {"id":"u1","seq":1,"created":1,"role":"user","parts":[{"type":"text","text":"Check the session"}]}
   ],
   "turn": {"id":"trn_failed","status":"interrupted","started":1,"finished":2,"start_seq":0,"error":{"kind":"interrupted","message":"interrupted by the user"},"requests":[],"tools":[]},
-  "status_expect": ["Interrupted by the user", "/continue", "Inspect"],
-  "timeline_absent": ["Interrupted by the user", "interrupted by the user", "/continue"],
+  "status_expect": ["/continue", "Inspect"],
+  "status_absent": ["Interrupted by the user", "interrupted by the user"],
+  "timeline_expect": ["⚠ Interrupted by the user"],
+  "timeline_absent": ["interrupted by the user", "/continue"],
   "events": [
     {"id":10,"type":"message.added","data":{"id":"btw_marker","seq":1,"role":"user","parts":[{"type":"text","text":"[Nexus side question] Read-only. Question: Which port?"}]}},
     {"id":11,"type":"btw.budget","data":{"calls":1}},
