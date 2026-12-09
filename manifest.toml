@@ -583,6 +583,16 @@ clients = "both"
 note = "Browser tool status and browser used; needs uvx and Nexus Chromium or installed Chrome/Chromium/Edge."
 
 [[settings.section.row]]
+id = "browser.open_links"
+label = "Open links in"
+kind = "choice"
+scope = "core"
+clients = "both"
+options = ["Nexus browser", "System browser"]
+default = "Nexus browser"
+note = "Choose where timeline links open; Nexus browser is the default."
+
+[[settings.section.row]]
 id = "browser.engine"
 label = "Browser engine"
 kind = "choice"
