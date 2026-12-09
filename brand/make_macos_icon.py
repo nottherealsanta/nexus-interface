@@ -27,10 +27,9 @@ TOP = (45, 45, 51, 255)  # #2d2d33
 BOTTOM = (10, 10, 12, 255)  # #0a0a0c
 ACCENT = (232, 164, 110)  # interface/theme.toml interactive.accent
 GLOW = 30  # peak alpha of the warm accent glow (0-255)
-MARK_WIDTH = 0.58  # of the squircle's width
-MARK_WEIGHT = 0.07  # of the icon's width
-SMALL_MARK_WIDTH = 0.70  # small icons give the mark more room so it stays legible
-SMALL_MARK_WEIGHT = 0.07
+MARK_WIDTH = 0.54  # of the squircle's width
+MARK_WEIGHT = 0.06  # of the icon's width
+SERIF = True  # a single horizontal baseline serif on the left stem
 INK = (244, 244, 245, 255)
 ICONSET = (
     (16, "icon_16x16.png"),
@@ -142,48 +141,103 @@ def body_points(canvas: float) -> list[tuple[float, float]]:
     return [(x + margin, y + margin) for x, y in points]
 
 
-def mark(width: float, weight: float) -> Image.Image:
-    """The brand mark as a geometric italic N with the slash's own slant. Three
-    parallelograms (two parallel slanted bars and the diagonal) fill as one
-    shape; short horizontal `_` feet sit at the bottom of each bar."""
-    height = width * 0.88
-    slant = width * 0.22
-    foot = weight * 0.95
-    margin = weight * 1.1
-    left = margin + foot
+def stroke_polygon(points: list[tuple[float, float]], half: float) -> list[tuple[float, float]]:
+    """The outline of a thick polyline with mitered joins."""
+    segments = []
+    for a, b in zip(points, points[1:]):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        length = math.hypot(dx, dy)
+        u = (dx / length, dy / length)
+        segments.append((a, b, u, (-u[1], u[0])))
+
+    def edge(segment, side):
+        a, _, u, n = segment
+        return ((a[0] + side * half * n[0], a[1] + side * half * n[1]), u)
+
+    def meet(first, second):
+        (a, d1), (b, d2) = first, second
+        cross = d1[0] * d2[1] - d1[1] * d2[0]
+        if abs(cross) < 1e-9:
+            return ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+        t = ((b[0] - a[0]) * d2[1] - (b[1] - a[1]) * d2[0]) / cross
+        return (a[0] + d1[0] * t, a[1] + d1[1] * t)
+
+    def side(sign):
+        out = [edge(segments[0], sign)[0]]
+        out += [meet(edge(segments[i - 1], sign), edge(segments[i], sign)) for i in range(1, len(segments))]
+        a, b, u, n = segments[-1]
+        out.append((b[0] + sign * half * n[0], b[1] + sign * half * n[1]))
+        return out
+
+    return side(1) + list(reversed(side(-1)))
+
+
+def clip_y(poly: list[tuple[float, float]], y: float, above: bool) -> list[tuple[float, float]]:
+    """Sutherland-Hodgman against one horizontal half-plane."""
+    out = []
+    for prev, cur in zip(poly, poly[1:] + poly[:1]):
+        prev_in = prev[1] >= y if above else prev[1] <= y
+        cur_in = cur[1] >= y if above else cur[1] <= y
+        if prev_in:
+            out.append(prev)
+        if prev_in != cur_in:
+            t = (y - prev[1]) / (cur[1] - prev[1])
+            out.append((prev[0] + t * (cur[0] - prev[0]), y))
+    return out
+
+
+def mark(width: float, weight: float, serif: bool, scale: int = 1) -> Image.Image:
+    """The brand mark as one geometric italic N. A mitered stroke is clipped to
+    the top and baseline, so the diagonal joins the stems in crisp miters; an
+    optional single horizontal serif sits flush on the left stem's baseline."""
+    w, wt = width * scale, weight * scale
+    height, slant = w * 0.88, w * 0.22
+    half = wt / 2
+    margin = wt * 2
+    left = margin
     top, bottom = margin, margin + height
     left_top = left + slant
-    right_bottom = left + width - slant
-    # Horizontal cut widths keep the perpendicular stroke weight `weight`.
-    stem = weight / math.cos(math.atan2(slant, height))
-    # The diagonal cuts horizontally at the same width as the bars, so its
-    # edges land exactly on theirs (no ledge at the joins).
-    diagonal = stem
-    im = Image.new("RGBA", (round(width + foot + 2 * margin), round(height + 2 * margin)), (0, 0, 0, 0))
+    right_bottom = left + w - slant
+    polygon = stroke_polygon(
+        [(left, bottom), (left_top, top), (right_bottom, bottom), (left + w, top)], half
+    )
+    polygon = clip_y(clip_y(polygon, top, above=True), bottom, above=False)
+
+    serif_rect = None
+    if serif:
+        serif_rect = (left - wt * 0.95, bottom - wt, left + half, bottom)
+
+    xs = [x for x, _ in polygon] + ([serif_rect[0], serif_rect[2]] if serif_rect else [])
+    ys = [y for _, y in polygon] + ([serif_rect[1], serif_rect[3]] if serif_rect else [])
+    min_x, max_x, min_y, max_y = min(xs) - 1, max(xs) + 1, min(ys) - 1, max(ys) + 1
+    im = Image.new("RGBA", (math.ceil(max_x - min_x), math.ceil(max_y - min_y)), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    for x in (left, right_bottom):
-        d.polygon(
-            [
-                (x - stem / 2, bottom),
-                (x + stem / 2, bottom),
-                (x + slant + stem / 2, top),
-                (x + slant - stem / 2, top),
-            ],
+    d.polygon([(x - min_x, y - min_y) for x, y in polygon], fill=INK)
+    if serif_rect:
+        d.rectangle(
+            [serif_rect[0] - min_x, serif_rect[1] - min_y, serif_rect[2] - min_x, serif_rect[3] - min_y],
             fill=INK,
         )
-    d.polygon(
-        [
-            (left_top - diagonal / 2, top),
-            (left_top + diagonal / 2, top),
-            (right_bottom + diagonal / 2, bottom),
-            (right_bottom - diagonal / 2, bottom),
-        ],
-        fill=INK,
-    )
-    for x in (left, right_bottom):
-        d.rectangle([x - foot, bottom - weight / 2, x + stem / 2, bottom + weight / 2], fill=INK)
     bbox = im.getbbox()
-    return im.crop(bbox) if bbox else im
+    im = im.crop(bbox) if bbox else im
+    return im.resize((round(width), round(im.height * width / im.width)), Image.Resampling.BOX)
+
+
+def optical_centre(im: Image.Image) -> tuple[float, float]:
+    """Alpha-weighted centre, so the italic slant is balanced rather than the
+    bounding box."""
+    alpha = im.getchannel("A").resize((64, 64), Image.Resampling.BOX)
+    px = alpha.load()
+    total = sx = sy = 0
+    for y in range(64):
+        for x in range(64):
+            v = px[x, y]
+            sx += x * v
+            sy += y * v
+            total += v
+    if not total:
+        return im.width / 2, im.height / 2
+    return (sx / total + 0.5) * im.width / 64, (sy / total + 0.5) * im.height / 64
 
 
 def gradient(canvas: int) -> Image.Image:
@@ -235,15 +289,10 @@ def icon(size: int) -> Image.Image:
     out.alpha_composite(shadow)
     out.alpha_composite(layer)
 
-    if size >= 128:
-        logo = mark(size * BODY_FRAC * MARK_WIDTH * SS, size * MARK_WEIGHT * SS)
-        out.alpha_composite(logo, (round(canvas / 2 - logo.width / 2), round(canvas / 2 - logo.height / 2)))
-        return out.resize((size, size), Image.Resampling.BOX)
-
-    # Small icons draw the mark after downsampling so its edges stay crisp.
     out = out.resize((size, size), Image.Resampling.BOX)
-    logo = mark(size * BODY_FRAC * SMALL_MARK_WIDTH, max(1, round(size * SMALL_MARK_WEIGHT)))
-    out.alpha_composite(logo, (round((size - logo.width) / 2), round((size - logo.height) / 2)))
+    logo = mark(size * BODY_FRAC * MARK_WIDTH, size * MARK_WEIGHT, SERIF, SS)
+    cx, cy = optical_centre(logo)
+    out.alpha_composite(logo, (round(size / 2 - cx), round(size / 2 - cy)))
     return out
 
 
