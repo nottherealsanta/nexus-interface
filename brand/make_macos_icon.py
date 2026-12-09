@@ -7,7 +7,7 @@ Run from Prime: `cd nexus-core && uv run python ../interface/brand/make_macos_ic
 The design follows Apple's macOS Big Sur+ icon grid: a transparent 1024 canvas, an
 824x824 continuous-corner squircle centered in it, a near-black gradient with a
 faint warm accent glow, a hairline inner rim, a soft drop shadow, and the brand
-slash-N mark drawn as bold geometric strokes.
+slash-N mark as a bold geometric italic N with `_` baseline feet.
 """
 import math
 import subprocess
@@ -15,8 +15,6 @@ import tempfile
 from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
-
-from make_icons import ART
 
 HERE = Path(__file__).resolve().parent
 SIZE = 1024
@@ -29,10 +27,10 @@ TOP = (45, 45, 51, 255)  # #2d2d33
 BOTTOM = (10, 10, 12, 255)  # #0a0a0c
 ACCENT = (232, 164, 110)  # interface/theme.toml interactive.accent
 GLOW = 30  # peak alpha of the warm accent glow (0-255)
-MARK_WIDTH = 0.64  # of the squircle's width
-MARK_WEIGHT = 0.032  # of the icon's width
-SMALL_MARK_WIDTH = 0.72  # small icons give the mark more room so it stays legible
-SMALL_MARK_WEIGHT = 0.034
+MARK_WIDTH = 0.58  # of the squircle's width
+MARK_WEIGHT = 0.07  # of the icon's width
+SMALL_MARK_WIDTH = 0.70  # small icons give the mark more room so it stays legible
+SMALL_MARK_WEIGHT = 0.07
 INK = (244, 244, 245, 255)
 ICONSET = (
     (16, "icon_16x16.png"),
@@ -145,39 +143,45 @@ def body_points(canvas: float) -> list[tuple[float, float]]:
 
 
 def mark(width: float, weight: float) -> Image.Image:
-    """The slash-N from make_icons.ART, drawn as bold strokes: each `_` is a
-    horizontal bar and each `/` a diagonal with the same weight."""
-    cw = width / 14
-    rh = cw * 1.9
-    rise = cw * 1.17
-    margin = weight
-    im = Image.new("RGBA", (round(width + 2 * margin), round(rise + 4 * rh + 2 * margin)), (0, 0, 0, 0))
+    """The brand mark as a geometric italic N with the slash's own slant. Three
+    parallelograms (two parallel slanted bars and the diagonal) fill as one
+    shape; short horizontal `_` feet sit at the bottom of each bar."""
+    height = width * 0.88
+    slant = width * 0.22
+    foot = weight * 0.95
+    margin = weight * 1.1
+    left = margin + foot
+    top, bottom = margin, margin + height
+    left_top = left + slant
+    right_bottom = left + width - slant
+    # Horizontal cut widths keep the perpendicular stroke weight `weight`.
+    stem = weight / math.cos(math.atan2(slant, height))
+    # The diagonal cuts horizontally at the same width as the bars, so its
+    # edges land exactly on theirs (no ledge at the joins).
+    diagonal = stem
+    im = Image.new("RGBA", (round(width + foot + 2 * margin), round(height + 2 * margin)), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    for r, row in enumerate(ART):
-        baseline = margin + rise + r * rh
-        c = 0
-        while c < len(row):
-            x = margin + c * cw
-            if row[c] == "_" and c + 1 < len(row) and row[c + 1] == "/":
-                # One `_/` is a single bent stroke, so its corner joins cleanly
-                # instead of leaving a notch where the bars meet.
-                d.line(
-                    [(x, baseline), (x + cw, baseline), (x + 2 * cw, baseline - rise)],
-                    fill=INK,
-                    width=round(weight),
-                    joint="curve",
-                )
-                c += 2
-                continue
-            if row[c] == "_":
-                a, b = (x, baseline), (x + cw, baseline)
-            elif row[c] == "/":
-                a, b = (x, baseline), (x + cw, baseline - rise)
-            else:
-                c += 1
-                continue
-            d.line([a, b], fill=INK, width=round(weight))
-            c += 1
+    for x in (left, right_bottom):
+        d.polygon(
+            [
+                (x - stem / 2, bottom),
+                (x + stem / 2, bottom),
+                (x + slant + stem / 2, top),
+                (x + slant - stem / 2, top),
+            ],
+            fill=INK,
+        )
+    d.polygon(
+        [
+            (left_top - diagonal / 2, top),
+            (left_top + diagonal / 2, top),
+            (right_bottom + diagonal / 2, bottom),
+            (right_bottom - diagonal / 2, bottom),
+        ],
+        fill=INK,
+    )
+    for x in (left, right_bottom):
+        d.rectangle([x - foot, bottom - weight / 2, x + stem / 2, bottom + weight / 2], fill=INK)
     bbox = im.getbbox()
     return im.crop(bbox) if bbox else im
 
@@ -236,8 +240,7 @@ def icon(size: int) -> Image.Image:
         out.alpha_composite(logo, (round(canvas / 2 - logo.width / 2), round(canvas / 2 - logo.height / 2)))
         return out.resize((size, size), Image.Resampling.BOX)
 
-    # Small icons draw the mark after downsampling: one-pixel strokes stay crisp
-    # where the font-like diagonal would turn into grey fuzz.
+    # Small icons draw the mark after downsampling so its edges stay crisp.
     out = out.resize((size, size), Image.Resampling.BOX)
     logo = mark(size * BODY_FRAC * SMALL_MARK_WIDTH, max(1, round(size * SMALL_MARK_WEIGHT)))
     out.alpha_composite(logo, (round((size - logo.width) / 2), round((size - logo.height) / 2)))
