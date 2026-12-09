@@ -98,17 +98,18 @@ def body_layer(size: int, scale: int) -> tuple[Image.Image, Image.Image]:
     layer.putalpha(mask)
 
     if size >= 128:
+        rim_width = 2 if size >= 512 else 1  # output pixels; keep it hairline when small
         rim = Image.new("L", (big, big), 0)
-        ImageDraw.Draw(rim).line(points + points[:1], fill=70, width=2 * scale, joint="curve")
-        rim = ImageChops.multiply(rim.filter(ImageFilter.GaussianBlur(scale * 0.9)), mask)
+        ImageDraw.Draw(rim).line(points + points[:1], fill=70, width=rim_width * scale, joint="curve")
+        rim = ImageChops.multiply(rim.filter(ImageFilter.GaussianBlur(rim_width * scale * 0.45)), mask)
         rim_layer = Image.new("RGBA", (big, big), (255, 255, 255, 255))
         rim_layer.putalpha(rim)
         layer.alpha_composite(rim_layer)
 
         shadow_mask = Image.new("L", (big, big), 0)
-        offset = 11 * scale
+        offset = max(1.0, 11 * size / SIZE) * scale
         ImageDraw.Draw(shadow_mask).polygon([(x, y + offset) for x, y in points], fill=255)
-        shadow_mask = shadow_mask.filter(ImageFilter.GaussianBlur(20 * scale))
+        shadow_mask = shadow_mask.filter(ImageFilter.GaussianBlur(max(1.0, 20 * size / SIZE) * scale))
         shadow_mask = shadow_mask.point(lambda v: round(v * 0.32))
         shadow = Image.new("RGBA", (big, big), (0, 0, 0, 255))
         shadow.putalpha(shadow_mask)
@@ -125,15 +126,17 @@ def font_icon() -> Image.Image:
     canvas, _ = body_layer(SIZE, SS)
     logo = mark(BODY * MARK_WIDTH * SS)
     canvas.alpha_composite(logo, (round(canvas.width / 2 - logo.width / 2), round(canvas.height / 2 - logo.height / 2)))
-    return canvas.resize((SIZE, SIZE), Image.Resampling.LANCZOS)
+    # A box filter is the right downsample for a hard-edged mask: LANCZOS ringing
+    # leaves a transparent ring around the squircle at small sizes.
+    return canvas.resize((SIZE, SIZE), Image.Resampling.BOX)
 
 
 def small(size: int) -> Image.Image:
     """A pixel-grid icon at `size`: the mark is one-pixel lines, so it downsamples
     to a legible shape instead of fading out."""
     canvas, mask = body_layer(size, SS)
-    canvas = canvas.resize((size, size), Image.Resampling.LANCZOS)
-    mask = mask.resize((size, size), Image.Resampling.LANCZOS)
+    canvas = canvas.resize((size, size), Image.Resampling.BOX)
+    mask = mask.resize((size, size), Image.Resampling.BOX)
     cell = max(16, round(size * BODY_FRAC * MARK_WIDTH) + 2)
     logo = grid(cell, False)
     logo.putalpha(ImageChops.multiply(logo.getchannel("A"), mask))
@@ -143,11 +146,11 @@ def small(size: int) -> Image.Image:
 
 def icon(size: int, base: Image.Image) -> Image.Image:
     if size > GRID_MAX:
-        return base.resize((size, size), Image.Resampling.LANCZOS)
+        return base.resize((size, size), Image.Resampling.BOX)
     # The grid mark cannot fit a 16-pixel body at one pixel per cell; the 32-pixel
     # icon scaled down keeps the proportions and still reads as the mark.
     if size == 16:
-        return small(32).resize((size, size), Image.Resampling.LANCZOS)
+        return small(32).resize((size, size), Image.Resampling.BOX)
     return small(size)
 
 
