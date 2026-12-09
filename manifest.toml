@@ -378,7 +378,7 @@ kind = "toggle"
 scope = "core"
 clients = "both"
 default = true
-note = "Animated spinners and the working shimmer. Off keeps the screen still; changes apply at once. On by default."
+note = "Animated spinners and the working shimmer. Off keeps the screen still."
 
 [[settings.section.row]]
 id = "appearance.sidebar"
@@ -388,7 +388,7 @@ scope = "client"
 clients = "both"
 default = "full"
 options = ["full", "rail"]
-note = "Whether the sessions sidebar beside the project rail is open. Drag its edge to resize; Full is the default."
+note = "Whether the sessions sidebar is open. Drag its edge to resize."
 
 [[settings.section.row]]
 id = "appearance.timeline_detail"
@@ -399,7 +399,7 @@ clients = "both"
 default = "medium"
 options = ["low", "medium", "high"]
 command = "timeline.detail_cycle"
-note = "Low groups activity into one line, Medium (default) shows each tool collapsed, High expands every tool. Changes apply at once."
+note = "Low groups activity into one line, Medium collapses each tool, High expands all tools."
 
 [[settings.section.row]]
 id = "appearance.time_format"
@@ -409,7 +409,7 @@ scope = "core"
 clients = "both"
 default = "24h"
 options = ["24h", "12h", "system"]
-note = "How clock times show: 24-hour (default), 12-hour, or your system's choice. Ages such as 3h are unchanged."
+note = "How clock times show: 24-hour, 12-hour, or your system's. Ages like 3h are unchanged."
 
 [[settings.section.row]]
 id = "appearance.scrollbar"
@@ -427,7 +427,7 @@ kind = "toggle"
 scope = "client"
 clients = "both"
 default = true
-note = "Once a session has two of your messages, a rail on the right marks each one and the part on screen. Click a mark to jump to it, or click or drag the rail to scroll; it replaces the scroll bar while shown. On by default; desktop and web only."
+note = "A right-hand rail marks your messages; click or drag it to jump or scroll."
 
 [[settings.section.row]]
 id = "appearance.details"
@@ -436,7 +436,7 @@ kind = "toggle"
 scope = "client"
 clients = "both"
 default = false
-note = "Opens a right-hand sidebar with details of the current session beside the timeline. Off by default; your choice is remembered."
+note = "Opens a right-hand sidebar with details of the current session."
 
 [[settings.section.row]]
 id = "appearance.session_scope"
@@ -457,7 +457,7 @@ scope = "client"
 clients = "both"
 default = false
 command = "sessions.archived_filter"
-note = "Shows archived sessions in the session list. Off by default; hiding them does not delete them."
+note = "Shows archived sessions in the list. Hiding them does not delete them."
 
 [[settings.section.row]]
 id = "appearance.show_automation_runs"
@@ -467,7 +467,7 @@ scope = "client"
 clients = "both"
 default = false
 command = "sessions.automation_filter"
-note = "Off (default): a finished automation run leaves the session list. Runs that are working or waiting always show; on keeps finished runs listed."
+note = "Keeps finished automation runs in the session list; working and waiting runs always show."
 
 [[settings.section]]
 id = "providers"
@@ -487,7 +487,7 @@ label = "Default agent for new sessions"
 kind = "choice"
 scope = "core"
 clients = "both"
-note = "The agent a new root session starts with. Automatic (the default) chooses the agent for you; existing sessions keep theirs."
+note = "The agent a new root session starts with. Automatic chooses for you."
 
 [[settings.section.row]]
 id = "agents.default_effort"
@@ -496,12 +496,12 @@ kind = "choice"
 scope = "core"
 clients = "both"
 command = "model.effort"
-note = "How much reasoning effort new sessions ask for. Higher is slower and costs more; Automatic (the default) follows the agent's or model's own setting. Applies to new sessions."
+note = "Higher is slower and costs more; Automatic uses the model's own setting."
 
 [[settings.section]]
 id = "tools"
 label = "Tools"
-note = "Which tools new sessions get, whether they ask before running, and the local web search service."
+note = "Which tools new sessions get, whether they ask first, and web search."
 
 [[settings.section.row]]
 id = "tools.default_permission"
@@ -510,7 +510,7 @@ kind = "choice"
 scope = "core"
 clients = "both"
 options = ["allow", "ask"]
-note = "Whether new sessions may run bash and the web tools without asking, or must ask first. Allow is the default; read-only and file tools never ask."
+note = "New sessions run bash and web tools without asking; read-only and file tools never ask."
 
 [[settings.section.row]]
 id = "tools.defaults"
@@ -519,7 +519,7 @@ kind = "list"
 scope = "core"
 clients = "both"
 command = "tools.configure"
-note = "Choose which tools new sessions can use. Changes apply to new sessions; existing sessions keep their tools."
+note = "Choose which tools new sessions can use; existing sessions keep theirs."
 
 [[settings.section.row]]
 id = "tools.search_status"
@@ -527,7 +527,7 @@ label = "Web search service"
 kind = "info"
 scope = "core"
 clients = "both"
-note = "Whether the local web search service behind the web search tool is running. It needs Apple container or Docker on the machine that runs Core; unavailable shows the last error."
+note = "Local web search service status. Needs Apple container or Docker on Core's machine."
 
 [[settings.section.row]]
 id = "tools.search_start"
@@ -536,12 +536,12 @@ kind = "action"
 scope = "core"
 clients = "both"
 command = "search.start"
-note = "Starts the local web search service in the background. The first start downloads its container image, which can take a few minutes."
+note = "Starts local web search. The first start downloads its image, which can take minutes."
 
 [[settings.section]]
 id = "workers"
 label = "External workers"
-note = "External workers run a child session on a vendor's own command-line tool, with its own loop, tools, permissions and sign-in. Off by default; they can never run a root session or the Manager. Not verified: whether the vendors permit using a subscription this way."
+note = "External workers are vendor CLIs with their own tools and sign-in; never root or Manager."
 
 [[settings.section.row]]
 id = "workers.antigravity"
@@ -550,7 +550,7 @@ kind = "choice"
 scope = "core"
 clients = "both"
 options = ["off", "ACP"]
-note = "Off by default. When on, Antigravity (agy) can run as a subagent with its own models, tools and sign-in; its permissions are the CLI's own, not Nexus's."
+note = "Lets Antigravity (agy) run as a subagent; its permissions are its own, not Nexus's."
 
 [[settings.section]]
 id = "browser"
@@ -563,7 +563,7 @@ label = "Nexus Chromium"
 kind = "info"
 scope = "core"
 clients = "both"
-note = "Nexus's own Chromium for the agent's browser tools: about 200 MB, downloaded only when you choose, to Core's machine. Until then the tools can use a Chrome, Chromium or Edge already installed there."
+note = "Nexus's own Chromium (about 200 MB) for the browser tools on Core's machine."
 
 [[settings.section.row]]
 id = "browser.download"
@@ -572,7 +572,7 @@ kind = "action"
 scope = "core"
 clients = "both"
 command = "browser.download"
-note = "Asks for consent, then downloads Nexus Chromium (about 200 MB) with live progress. Retry here if it is broken."
+note = "Downloads Nexus Chromium (about 200 MB) with live progress; retry here if it is broken."
 
 [[settings.section.row]]
 id = "browser.status"
@@ -580,7 +580,7 @@ label = "Browser tools"
 kind = "info"
 scope = "core"
 clients = "both"
-note = "Whether the browser tools can run here, and which browser they will use. They need uvx and Nexus Chromium (or a Chrome, Chromium or Edge installed on Core's machine)."
+note = "Browser tool status and browser used; needs uvx and Nexus Chromium or installed Chrome/Chromium/Edge."
 
 [[settings.section.row]]
 id = "browser.engine"
@@ -590,7 +590,7 @@ scope = "core"
 clients = "both"
 options = ["auto", "cef", "chrome-for-testing", "system"]
 default = "auto"
-note = "The agent's Nexus browser: auto (CEF when installed, then Chrome for Testing, then a system browser), cef (live Rune pane), chrome-for-testing, or a system Chrome/Chromium/Edge (screenshot pane). An explicit engine that is not installed is a clear error, never a silent fallback."
+note = "Which browser engine the agent uses. An explicitly chosen missing engine is an error."
 
 [[settings.section.row]]
 id = "browser.always_allow_user"
@@ -599,7 +599,7 @@ kind = "toggle"
 scope = "core"
 clients = "both"
 default = false
-note = "On: agents may use your selected browser without asking each session. Off: they must ask, with a reason."
+note = "Lets agents use your browser without asking. Off, they must ask with a reason."
 
 [[settings.section.row]]
 id = "browser.user_browser"
@@ -636,7 +636,7 @@ kind = "toggle"
 scope = "core"
 clients = "both"
 default = false
-note = "Restore the Nexus browser window at launch. Off (default): it starts minimized or hidden. Applies on the next browser call."
+note = "Restores the Nexus browser window at launch; off, it starts minimized or hidden."
 
 [[settings.section.row]]
 id = "browser.clear"
@@ -645,7 +645,7 @@ kind = "action"
 scope = "core"
 clients = "both"
 command = "browser.clear"
-note = "Deletes the Nexus browser's sign-ins, cookies and history after you confirm. It cannot run while a browser call is running."
+note = "Deletes the Nexus browser's sign-ins, cookies and history after confirmation; unavailable during a browser call."
 
 [[settings.section]]
 id = "mcp"
@@ -660,7 +660,7 @@ kind = "toggle"
 scope = "core"
 clients = "both"
 default = false
-note = "On: every tool from your MCP servers is described in full in new sessions' context. Off (default): tools are listed by name up to the limit below, and the model searches for others. Existing sessions keep what they started with."
+note = "On, new sessions get full MCP tool descriptions; off, the model searches for unlisted tools."
 
 [[settings.section.row]]
 id = "mcp.max_listed_tools"
@@ -669,12 +669,12 @@ kind = "number"
 scope = "core"
 clients = "both"
 default = 25
-note = "How many MCP tools can be listed by name across all servers (1–1000, default 25). Used when full definitions are off; beyond this, only server names are listed and the model searches."
+note = "How many MCP tools are listed by name (1–1000). Beyond this, the model searches."
 
 [[settings.section]]
 id = "context"
 label = "Context"
-note = "How usage is tracked, when a long session hands off to a fresh one, and how sessions are titled."
+note = "Usage tracking, automatic handoff and session titles."
 
 [[settings.section.row]]
 id = "context.usage_refresh_minutes"
@@ -683,7 +683,7 @@ kind = "number"
 scope = "core"
 clients = "both"
 default = 10
-note = "How often Nexus checks your provider usage, in minutes (1–1440, default 10). You can refresh it yourself from the usage view; changes apply from the next check."
+note = "How often provider usage is checked, in minutes (1–1440). Changes apply from the next check."
 
 [[settings.section.row]]
 id = "context.handoff_percent"
@@ -692,7 +692,7 @@ kind = "number"
 scope = "core"
 clients = "both"
 default = 80
-note = "When a session's context is this full (80% by default), Nexus continues it in a new session from a handoff summary. 0 turns it off; the check happens after each completed turn."
+note = "How full context gets before handing off to a new session; 0 turns it off."
 
 [[settings.section.row]]
 id = "context.title_models"
@@ -700,12 +700,12 @@ label = "Title models"
 kind = "text"
 scope = "core"
 clients = "both"
-note = "Models tried in order to name a new session, written as provider/model and separated by commas. If none answers, the title stays the first words of your first message; the default tries copilot/gpt-6-luna then codex/gpt-6-luna."
+note = "Comma-separated provider/model entries tried to name a session; otherwise your first words are used."
 
 [[settings.section]]
 id = "dictation"
 label = "Voice and speech"
-note = "The local models that turn your speech into text and text into speech, and the key you hold to talk."
+note = "The local speech-to-text and text-to-speech models, and the key you hold to talk."
 
 [[settings.section.row]]
 id = "dictation.stt_model"
@@ -713,7 +713,7 @@ label = "Speech-to-text model"
 kind = "info"
 scope = "core"
 clients = "both"
-note = "Whether the speech-to-text model is downloaded and ready, with its name, size and where it is stored on Core's machine."
+note = "Whether the speech-to-text model is downloaded, with its name, size and location."
 
 [[settings.section.row]]
 id = "dictation.stt_download"
@@ -722,7 +722,7 @@ kind = "action"
 scope = "core"
 clients = "both"
 command = "voice.download_stt"
-note = "Downloads the speech-to-text model so dictation works. It is stored on Core's machine and can be large."
+note = "Downloads the speech-to-text model for dictation; stored on Core's machine and can be large."
 
 [[settings.section.row]]
 id = "dictation.stt_remove"
@@ -731,7 +731,7 @@ kind = "action"
 scope = "core"
 clients = "both"
 command = "voice.remove_stt"
-note = "Deletes the downloaded speech-to-text model to free disk space. Dictation stops until you download it again."
+note = "Deletes the speech-to-text model to free disk space; dictation stops until you re-download it."
 
 [[settings.section.row]]
 id = "dictation.tts_model"
@@ -739,7 +739,7 @@ label = "Text-to-speech model"
 kind = "info"
 scope = "core"
 clients = "both"
-note = "Whether the text-to-speech model is downloaded and ready, with its name, size and where it is stored on Core's machine."
+note = "Whether the text-to-speech model is downloaded, with its name, size and location."
 
 [[settings.section.row]]
 id = "dictation.tts_download"
@@ -748,7 +748,7 @@ kind = "action"
 scope = "core"
 clients = "both"
 command = "voice.download_tts"
-note = "Downloads the text-to-speech model so the Manager can speak. It is stored on Core's machine and can be large."
+note = "Downloads the text-to-speech model for spoken replies; stored on Core's machine and can be large."
 
 [[settings.section.row]]
 id = "dictation.tts_remove"
@@ -757,7 +757,7 @@ kind = "action"
 scope = "core"
 clients = "both"
 command = "voice.remove_tts"
-note = "Deletes the downloaded text-to-speech model to free disk space. Spoken replies stop until you download it again."
+note = "Deletes the text-to-speech model; spoken replies stop until you re-download it."
 
 [[settings.section.row]]
 id = "dictation.option_key"
@@ -766,12 +766,12 @@ kind = "toggle"
 scope = "client"
 clients = "both"
 default = true
-note = "Double-tap either Option key to start or stop dictation; hold it to talk and let go to keep the words. Option with another key is never dictation. The TUI needs a terminal with the kitty keyboard protocol (Ghostty, kitty, WezTerm, iTerm2), and while this is on those terminals cannot type Option-composed characters, dead keys or most IME text in the TUI; turn it off to get them back. On by default."
+note = "Double-tap or hold Option to dictate; the TUI loses dead keys and Option-composed characters."
 
 [[settings.section]]
 id = "manager"
 label = "Manager"
-note = "The voice assistant that watches all your sessions: whether it is on, how it talks, which model it uses and when it speaks first."
+note = "The voice assistant that watches your sessions: how it talks and when it speaks first."
 
 [[settings.section.row]]
 id = "manager.enabled"
@@ -780,7 +780,7 @@ kind = "toggle"
 scope = "core"
 clients = "both"
 default = false
-note = "Off by default. When on, the Manager can run: it watches your sessions, answers you by voice or text, and can start, steer and stop sessions. Starting it while off shows a notice pointing here."
+note = "Lets the Manager watch sessions, reply, and start, steer or stop them."
 
 [[settings.section.row]]
 id = "manager.mode"
@@ -790,7 +790,7 @@ scope = "core"
 clients = "both"
 default = "pipeline"
 options = ["pipeline", "live"]
-note = "pipeline (default): local speech to text, the Manager, then local text to speech. live: GPT-Live over your ChatGPT sign-in (experimental); Core holds the call, and the TUI and NSH on the web carry the microphone and speaker. NSH on iOS and the desktop app has no call audio yet and stays silent in this mode; use headphones in the TUI."
+note = "pipeline: local speech. live: GPT-Live over ChatGPT, experimental; silent on iOS/desktop, headphones in the TUI."
 
 [[settings.section.row]]
 id = "manager.model"
@@ -799,7 +799,7 @@ kind = "text"
 scope = "core"
 clients = "both"
 default = "copilot/gpt-6-luna"
-note = "The one model the Manager uses, written as provider/model. There is no fallback: a failure is shown and spoken."
+note = "The Manager's model, written provider/model. There is no fallback; failures are shown and spoken."
 
 [[settings.section.row]]
 id = "manager.proactive"
@@ -809,7 +809,7 @@ scope = "core"
 clients = "both"
 default = "attention"
 options = ["off", "attention", "all"]
-note = "Off: never speaks first. Attention (default): approvals, questions, failures and blocked sessions, spoken at a pause. All: also finished sessions. An unprompted line never moves you to another session or replaces a card you are using."
+note = "Off never speaks first; attention covers approvals, questions and failures; all adds finished sessions."
 
 [[settings.section.row]]
 id = "manager.privacy"
@@ -817,7 +817,7 @@ label = "Where your words and sessions go"
 kind = "info"
 scope = "core"
 clients = "both"
-note = "Your speech is transcribed and spoken by local models. The session text the Manager reads goes to the model above (GitHub Copilot by default), with secret-shaped text masked; that masking is a pattern pass, not a guarantee. Live mode also sends speech to OpenAI and shows its own notice first."
+note = "Speech stays local; session text goes to GitHub Copilot by default, masked but not guaranteed."
 
 [[settings.section]]
 id = "keybindings"
@@ -830,7 +830,7 @@ label = "Command keys"
 kind = "keymap"
 scope = "client"
 clients = "both"
-note = "Every command that can be given a key. A key already used in the same context is refused."
+note = "Every command that can have a key; duplicate keys in the same context are refused."
 
 [[settings.section]]
 id = "notifications"
@@ -844,7 +844,7 @@ kind = "toggle"
 scope = "client"
 clients = "both"
 default = true
-note = "A rising cue when a root session and all its subagents finish, and a higher cue when a session needs input. On by default; NEXUS_COMPLETION_SOUNDS=off turns both off."
+note = "A rising cue when a session and its subagents finish; a higher cue for input."
 
 [[settings.section.row]]
 id = "notifications.terminal"
@@ -854,7 +854,7 @@ scope = "client"
 clients = "tui"
 default = "waiting"
 options = ["off", "waiting", "all"]
-note = "Shown only when the session is out of view. Waiting (default): an approval or question; All: also finished turns and errors. Automations' notices follow the same setting."
+note = "Out of view only. Waiting covers approvals and questions; all adds finished turns and errors."
 
 [[settings.section]]
 id = "about"
@@ -867,7 +867,7 @@ label = "Client, Core and API versions"
 kind = "info"
 scope = "client"
 clients = "both"
-note = "The versions of this app, of Core and of the API between them. Include them in bug reports."
+note = "App, Core and API versions. Include them in bug reports."
 
 [[settings.section.row]]
 id = "about.daemon"
@@ -875,7 +875,7 @@ label = "Daemon pid and home directory"
 kind = "info"
 scope = "core"
 clients = "both"
-note = "The process id of the running Core daemon and the folder where it keeps its state."
+note = "The running Core daemon's process id and state folder."
 
 [[settings.section.row]]
 id = "about.inspector"
