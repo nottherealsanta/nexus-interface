@@ -538,6 +538,23 @@ clients = "both"
 command = "search.start"
 note = "Starts local web search. The first start downloads its image, which can take minutes."
 
+[[settings.section.row]]
+id = "tools.pwa_status"
+label = "Phone app status"
+kind = "info"
+scope = "core"
+clients = "both"
+note = "Shows whether Core is serving the phone app, and the address to open in Safari."
+
+[[settings.section.row]]
+id = "tools.pwa"
+label = "Phone app (PWA)"
+kind = "toggle"
+scope = "core"
+clients = "both"
+default = false
+note = "Serve Nexus to your phone over Tailscale HTTPS. Install it from Safari: Share → Add to Home Screen."
+
 [[settings.section]]
 id = "workers"
 label = "External workers"
