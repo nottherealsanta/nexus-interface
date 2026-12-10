@@ -6,7 +6,7 @@
     "expect.requests is the ordered request delta issued during that step, each {method, path}; an empty list means the step makes no request. Opening the recorder never POSTs and never opens the microphone.",
     "expect.mic_open is this client's microphone; modal_open and page are the recorder modal; header is the exact header label or pill after the step; focus is a command id, the jump_live chip, composer, a dialog button id, a recent row id (recent.<n>), or previous (the target focused before the recorder opened: the header button in NSH when opened there, the prior target in the TUI).",
     "expect.transcript lists the rendered durable rows in order; a provisional tail is the last row and ends with an ellipsis. follow is auto-follow; jump_to_live is the chip. The harness may assert a subset, but every field present here must match.",
-    "Recordings stay in Core's state home (recordings/): there is no Save As or browser download action. Recorder.delete is the only destructive action and it always asks first.",
+    "Recordings stay in Core's state home (recordings/); export makes a separate copy. Recorder.delete is the only destructive action and it always asks first.",
     "Quitting while this client records asks Stop and exit / Keep recording. A browser tab/window close uses the browser's generic confirmation instead (approved client-specific difference)."
   ],
   "recording_id": "0123456789abcdef0123456789abcdef",
@@ -25,10 +25,10 @@
         "requests": [{ "method": "GET", "path": "/api/recordings?limit=50" }],
         "mic_open": false,
         "modal_open": true,
-        "page": "recorder",
+        "page": "recent",
         "header": "Record",
         "focus": "recorder.start",
-        "buttons": ["recorder.start", "recorder.recent"]
+        "buttons": ["recorder.start"]
       }
     },
     {
