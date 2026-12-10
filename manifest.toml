@@ -871,7 +871,7 @@ kind = "toggle"
 scope = "client"
 clients = "both"
 default = true
-note = "A rising cue when a session and its subagents finish; a higher cue for input."
+note = "A cue when a root agent finishes; a higher cue for input."
 
 [[settings.section.row]]
 id = "notifications.terminal"
