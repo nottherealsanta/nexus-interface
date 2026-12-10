@@ -1124,6 +1124,13 @@ lines = [
 
 # Recorder (plan 54, desktop/web only; mobile has no recorder surface).
 "recorder.title" = "Recorder"
+"recorder.library.title" = "Recordings"
+"recorder.library.empty" = "No recordings yet."
+"recorder.library.new" = "New recording"
+"recorder.library.back" = "Back"
+"recorder.library.rename" = "Rename"
+"recorder.library.export_audio" = "Export audio"
+"recorder.library.export_transcript" = "Export transcript"
 "recorder.header.idle" = "Record"
 "recorder.header.starting" = "● Starting…"
 "recorder.header.starting_compact" = "●"
@@ -3597,7 +3604,7 @@ title = "Recorder"
 category = "recorder"
 when = ["always"]
 placement = ["header", "palette"]
-note = "Open the recorder modal on the current or most recent recording. Never creates a recording, opens the microphone or starts the Manager. Reads GET /api/recordings (and, with an id, GET /api/recordings/{id} and …/transcript)."
+note = "Open the recordings list, or the live view while capture is active. Never creates a recording, opens the microphone or starts the Manager. Reads GET /api/recordings."
 
 [[command]]
 id = "recorder.stop"
@@ -3668,3 +3675,39 @@ when = ["!recorder.active"]
 unavailable_reason = "Stop the recording before deleting it."
 placement = ["dialog", "palette"]
 note = "Confirms first (recorder.delete.*), then DELETE /api/recordings/{id}. Only offered for a selected recording; 409 recording_export_active shows recorder.delete.busy. This is the only destructive action."
+
+[[command]]
+id = "recorder.rename"
+title = "Rename recording"
+category = "recorder"
+when = ["recorder.modal"]
+unavailable_reason = "The recorder is not open."
+placement = ["dialog"]
+note = "Rename a recording with PATCH /api/recordings/{id}."
+
+[[command]]
+id = "recorder.export_audio"
+title = "Export audio"
+category = "recorder"
+when = ["recorder.modal"]
+unavailable_reason = "The recorder is not open."
+placement = ["dialog"]
+note = "Export the recording as WAV."
+
+[[command]]
+id = "recorder.export_transcript"
+title = "Export transcript"
+category = "recorder"
+when = ["recorder.modal"]
+unavailable_reason = "The recorder is not open."
+placement = ["dialog"]
+note = "Export the transcript as text."
+
+[[command]]
+id = "recorder.back"
+title = "Back to recordings"
+category = "recorder"
+when = ["recorder.modal"]
+unavailable_reason = "The recorder is not open."
+placement = ["dialog"]
+note = "Return from a recording to the list."
