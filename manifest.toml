@@ -91,7 +91,7 @@ contexts = [
   "waiting", "sidebar", "sidebar.sessions", "sidebar.files",
   "sidebar.projects", "sidebar.git", "editor", "drawer", "dialog",
   "manager.listening", "manager.field", "manager.card", "manager.focused",
-  "inspector", "terminal", "escape_chain",
+  "inspector", "terminal", "recorder_detail", "escape_chain",
 ]
 
 # Esc closes an interactive Manager dropdown, leaving audio and work running.
@@ -1131,6 +1131,10 @@ lines = [
 "recorder.library.rename" = "Rename"
 "recorder.library.export_audio" = "Export audio"
 "recorder.library.export_transcript" = "Export transcript"
+"recorder.detail.play" = "Play"
+"recorder.detail.pause" = "Pause"
+"recorder.detail.loading" = "Loading audio…"
+"recorder.detail.empty" = "No transcript yet."
 "recorder.header.idle" = "Record"
 "recorder.header.starting" = "● Starting…"
 "recorder.header.starting_compact" = "●"
@@ -3711,3 +3715,33 @@ when = ["recorder.modal"]
 unavailable_reason = "The recorder is not open."
 placement = ["dialog"]
 note = "Return from a recording to the list."
+
+[[command]]
+id = "recorder.toggle_playback"
+title = "Play or pause recording"
+category = "recorder"
+keys = { tui = "space", nsh = "space" }
+key_context = "recorder_detail"
+when = ["recorder.modal"]
+unavailable_reason = "The recorder is not open."
+placement = ["dialog"]
+
+[[command]]
+id = "recorder.seek_back"
+title = "Seek back five seconds"
+category = "recorder"
+keys = { tui = "left", nsh = "left" }
+key_context = "recorder_detail"
+when = ["recorder.modal"]
+unavailable_reason = "The recorder is not open."
+placement = ["dialog"]
+
+[[command]]
+id = "recorder.seek_forward"
+title = "Seek forward five seconds"
+category = "recorder"
+keys = { tui = "right", nsh = "right" }
+key_context = "recorder_detail"
+when = ["recorder.modal"]
+unavailable_reason = "The recorder is not open."
+placement = ["dialog"]
