@@ -1,0 +1,23 @@
+{
+  "description": "A local pending user row is replaced by Core confirmation or removed on failure; pending rows are FIFO per session and never enter model context.",
+  "session": "ses_optimistic",
+  "other_session": "ses_other",
+  "sending_note": "sending…",
+  "send": {
+    "mode": "send",
+    "text": "Please inspect [Image A]",
+    "images": [{"id": "img1", "name": "Image A", "data_url": "data:image/png;base64,AA=="}],
+    "confirmation": {"type": "message.added", "session_id": "ses_optimistic", "data": {"id": "msg1", "session_id": "ses_optimistic", "role": "user", "parts": [{"type": "text", "text": "Please inspect [Image A]"}, {"type": "image", "name": "Image A", "data_url": "data:image/png;base64,AA=="}]}}
+  },
+  "steer": {
+    "mode": "steer",
+    "text": "Use the smaller change",
+    "confirmation": {"type": "input.added", "session_id": "ses_optimistic", "data": {"id": "inp1", "session_id": "ses_optimistic", "mode": "steer", "held": false, "parts": [{"type": "text", "text": "Use the smaller change"}]}}
+  },
+  "queue": {
+    "mode": "queue",
+    "text": "Check the tests too",
+    "confirmation": {"type": "input.added", "session_id": "ses_optimistic", "data": {"id": "inp2", "session_id": "ses_optimistic", "mode": "queue", "held": false, "parts": [{"type": "text", "text": "Check the tests too"}]}}
+  },
+  "failure": {"text": "Restore this draft", "error": "Not sent: offline", "restore_if_empty": true}
+}
