@@ -1,0 +1,14 @@
+{
+  "context": {
+    "used": 45000,
+    "window": 200000,
+    "exact": true,
+    "parts": {"instructions": 1400, "instruction_file": 1600, "tools": 5700, "skills": 2600, "mcp": 300, "messages": 45000},
+    "stats": {"created": 1796904120, "turns": 6, "tool_calls": 14, "requests": 19},
+    "totals": {"input": 650000, "cached": 580000, "output": 23000, "reasoning": 2500, "cost": {"total": 3.46}}
+  },
+  "children": [
+    {"id": "ses_scout", "title": "Background research", "agent": "scout", "model": "mock/fast", "status": "busy"},
+    {"id": "ses_review", "title": "Review findings", "agent": "reviewer", "model": "mock/fast", "status": "idle"}
+  ]
+}
