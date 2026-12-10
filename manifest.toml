@@ -1283,6 +1283,7 @@ title = "Show provider usage"
 category = "app"
 slash = "usage"
 keys = { tui = "ctrl+u", nsh = "cmd+shift+u" }
+key_aliases = { nsh = ["ctrl+u"] }
 key_context = "global"
 when = ["always"]
 placement = ["palette", "menu"]
