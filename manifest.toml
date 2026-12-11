@@ -2594,6 +2594,14 @@ unavailable_reason = "Select a file or folder first."
 placement = ["palette", "row_menu"]
 
 [[command]]
+id = "files.refresh"
+title = "Refresh files"
+category = "files"
+when = ["has_project"]
+unavailable_reason = "Open a project first."
+placement = ["palette", "row_menu"]
+
+[[command]]
 id = "files.toggle_ignored"
 title = "Show or hide ignored files"
 category = "files"
