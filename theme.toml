@@ -43,6 +43,7 @@ canvas = "#0B0B0B"      # the page: timeline and centre column
 panel  = "#1e1e1e"      # cards, composer, notices
 raised = "#242424"      # dialogs, menus, toasts, user message
 sidebar = "#141414"     # the chrome: header band, left sidebar (and rail) and right sidebar
+composer_unfocused = "#181818" # quiet composer when input focus is elsewhere
 
 
 [dark.agent]
@@ -111,6 +112,7 @@ canvas = "#FCFCFC"
 panel  = "#efefef"
 raised = "#ffffff"
 sidebar = "#f6f6f6"     # light neutral gray chrome
+composer_unfocused = "#f6f6f6" # subtle unfocused composer
 
 
 [light.agent]
@@ -287,6 +289,7 @@ style = ""
 "text.highlight" = 255
 "surface.canvas" = 232
 "surface.panel" = 234
+"surface.composer_unfocused" = 234
 "surface.raised" = 235
 "surface.sidebar" = 233
 "text.primary" = 254
@@ -337,6 +340,7 @@ style = ""
 "text.highlight" = 233
 "surface.canvas" = 255
 "surface.panel" = 254
+"surface.composer_unfocused" = 255
 "surface.raised" = 231
 "surface.sidebar" = 255
 "text.primary" = 235
@@ -387,6 +391,7 @@ style = ""
 "text.highlight" = "bright_white"
 "surface.canvas" = "default"
 "surface.panel" = "default"
+"surface.composer_unfocused" = "default"
 "surface.raised" = "default"
 "surface.sidebar" = "default"
 "text.primary" = "default"
@@ -437,6 +442,7 @@ style = ""
 "text.highlight" = "black"
 "surface.canvas" = "default"
 "surface.panel" = "default"
+"surface.composer_unfocused" = "default"
 "surface.raised" = "default"
 "surface.sidebar" = "default"
 "text.primary" = "default"
@@ -491,6 +497,7 @@ style = ""
 "text.highlight" = []
 "surface.canvas" = []
 "surface.panel" = []
+"surface.composer_unfocused" = []
 "surface.raised" = []
 "surface.sidebar" = []
 "text.primary" = []
