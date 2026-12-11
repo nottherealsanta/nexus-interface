@@ -80,7 +80,8 @@ shared source of colours, terminal fallbacks and glyphs is `theme.toml`.
   is drawn at each sidebar edge. `border.strong` is decorative (diff split rule,
   tool-detail box, block-quote rail). Under a modal the buffer is dimmed by `paint::scrim`: each
   cell's colours move 50% toward the canvas, or `DIM` where colours cannot be
-  blended. Panel surfaces hold the composer; raised surfaces hold user messages and modals.
+  blended. The focused composer uses the panel surface; its unfocused fill uses the darker dark-mode
+  or very light light-mode `surface.composer_unfocused`. Raised surfaces hold user messages and modals.
   One modal recipe (palette, pickers, Settings, confirms, help, notifications): the
   scrim over the whole frame, then a borderless `surface.raised` block with 2 cells of
   padding left and right and 1 row top and bottom; the title (bold) is the first row
