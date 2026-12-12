@@ -2651,7 +2651,7 @@ slash = "schedule"
 when = ["has_project"]
 unavailable_reason = "Open a project first."
 placement = ["palette", "composer"]
-note = "One modal: project (default: the current project), agent, model, effort, the message and the send time (in 1 h, in 2 h, tomorrow 09:00, or a custom time). At that time Core starts a new session with those choices and sends the message as its first prompt (docs/scheduled-sends.md). The modal also lists pending scheduled sends: Enter sends one now, d cancels it (after asking). A send that fired after Core was down shows as late. Desktop only; the phone has no schedule surface."
+note = "Puts the new-session composer in schedule mode (also the clock button next to Send; from an existing session it opens the new-session composer first). A strip above the composer holds Project (default: the current project) and Send at: In 1 hour, In 2 hours, Tomorrow 09:00, When <provider> usage resets (only when the selected model's provider reports a reset time) and Custom…, with the resolved local time. Agent, model and effort are the composer's own choices. The Send button reads Schedule; Enter schedules; Esc or the strip's × leaves schedule mode and keeps the text. At that time Core starts a new session with those choices and sends the message as its first prompt (docs/scheduled-sends.md). Pending sends of the project show as a Scheduled group at the top of the session sidebar; a row's menu has Send now and Cancel (after asking). Desktop only; the phone has no schedule surface."
 
 [[command]]
 id = "sessions.automation_filter"
