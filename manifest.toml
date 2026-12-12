@@ -2644,6 +2644,16 @@ placement = ["palette", "composer"]
 note = "Scheduled, condition-gated agent runs of this project or all projects (docs/automations.md). Enter shows an automation's details and recent checks, Space pauses or resumes it, r checks it now, o opens its newest run, e opens its file in the editor, d deletes it (after asking), a switches between this project and all projects."
 
 [[command]]
+id = "schedule.open"
+title = "Schedule a message to a new agent"
+category = "sessions"
+slash = "schedule"
+when = ["has_project"]
+unavailable_reason = "Open a project first."
+placement = ["palette", "composer"]
+note = "One modal: project (default: the current project), agent, model, effort, the message and the send time (in 1 h, in 2 h, tomorrow 09:00, or a custom time). At that time Core starts a new session with those choices and sends the message as its first prompt (docs/scheduled-sends.md). The modal also lists pending scheduled sends: Enter sends one now, d cancels it (after asking). A send that fired after Core was down shows as late. Desktop only; the phone has no schedule surface."
+
+[[command]]
 id = "sessions.automation_filter"
 title = "Sessions: show automation runs"
 category = "sessions"
