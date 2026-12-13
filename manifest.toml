@@ -2261,12 +2261,21 @@ id = "model.effort"
 title = "Change effort"
 category = "model"
 slash = "effort"
-keys = { tui = "ctrl+t", nsh = "ctrl+t" }
 leader = ["t"]
-key_context = "global"
 when = ["has_project"]
 unavailable_reason = "Open a project first."
 placement = ["palette", "composer"]
+
+[[command]]
+id = "model.effort_cycle"
+title = "Cycle effort"
+category = "model"
+keys = { tui = "ctrl+t", nsh = "ctrl+t" }
+key_context = "global"
+when = ["has_project"]
+unavailable_reason = "Open a project first."
+placement = ["composer"]
+note = "Ctrl+T chooses the next effort level of the current model, wrapping through the model default; applies like the effort picker."
 
 [[command]]
 id = "agent.change"
