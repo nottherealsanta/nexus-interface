@@ -1286,8 +1286,8 @@ keys = { tui = "ctrl+u", nsh = "cmd+shift+u" }
 key_aliases = { nsh = ["ctrl+u"] }
 key_context = "global"
 when = ["always"]
-placement = ["palette", "menu"]
-note = "Usage for every connected provider, with plan windows where reported (codex, copilot, opencode, grok, claude): GET /api/usage. Nothing here is a credential. In the TUI ctrl+u here wins over the composer's kill-to-line-start."
+placement = ["palette", "menu", "sidebar"]
+note = "Also the Usage button at the bottom of the project rail. Usage for every connected provider, with plan windows where reported (codex, copilot, opencode, grok, claude): GET /api/usage. Nothing here is a credential. In the TUI ctrl+u here wins over the composer's kill-to-line-start."
 
 [[command]]
 id = "app.quit"
@@ -2374,7 +2374,6 @@ id = "turn.prev"
 title = "Previous turn"
 category = "timeline"
 keys = { tui = "[", nsh = "cmd+[" }
-key_aliases = { tui = ["alt+up"], nsh = ["alt+up"] }
 key_context = "timeline"
 when = ["has_turns"]
 unavailable_reason = "No turns yet."
@@ -2640,8 +2639,8 @@ category = "sessions"
 slash = "automations"
 when = ["has_project"]
 unavailable_reason = "Open a project first."
-placement = ["palette", "composer"]
-note = "Scheduled, condition-gated agent runs of this project or all projects (docs/automations.md). Enter shows an automation's details and recent checks, Space pauses or resumes it, r checks it now, o opens its newest run, e opens its file in the editor, d deletes it (after asking), a switches between this project and all projects."
+placement = ["palette", "composer", "sidebar"]
+note = "Also a button in the project rail, above Scheduled and Usage. Scheduled, condition-gated agent runs of this project or all projects (docs/automations.md). Enter shows an automation's details and recent checks, Space pauses or resumes it, r checks it now, o opens its newest run, e opens its file in the editor, d deletes it (after asking), a switches between this project and all projects."
 
 [[command]]
 id = "schedule.open"
@@ -2651,7 +2650,16 @@ slash = "schedule"
 when = ["has_project"]
 unavailable_reason = "Open a project first."
 placement = ["palette", "composer"]
-note = "Puts the new-session composer in schedule mode (also the clock button next to Send; from an existing session it opens the new-session composer first). A strip above the composer holds Project (default: the current project) and Send at: In 1 hour, In 2 hours, Tomorrow 09:00, When <provider> usage resets (only when the selected model's provider reports a reset time) and Custom…, with the resolved local time. Agent, model and effort are the composer's own choices. The Send button reads Schedule; Enter schedules; Esc or the strip's × leaves schedule mode and keeps the text. At that time Core starts a new session with those choices and sends the message as its first prompt (docs/scheduled-sends.md). Pending sends of the project show as a Scheduled group at the top of the session sidebar; a row's menu has Send now and Cancel (after asking). Desktop only; the phone has no schedule surface."
+note = "Puts the new-session composer in schedule mode (also the clock button next to Send; from an existing session it opens the new-session composer first). Alt+Up moves from the composer to the strip above it, which holds Project (default: the current project) and Send at: In 1 hour, In 2 hours, Tomorrow 09:00, When <provider> usage resets (only when the selected model's provider reports a reset time) and Custom…, with the resolved local time. Agent, model and effort are the composer's own choices; a model is required. The Send button reads Schedule; Enter schedules; Esc or the strip's × leaves schedule mode and keeps the text. At that time Core starts a new session with those choices and sends the message as its first prompt (docs/scheduled-sends.md). Pending sends of the project show as a Scheduled group at the top of the session sidebar; a row's menu has Send now and Cancel (after asking). Desktop only; the phone has no schedule surface."
+
+[[command]]
+id = "scheduled.open"
+title = "Scheduled messages"
+category = "sessions"
+slash = "scheduled"
+when = ["always"]
+placement = ["palette", "composer", "sidebar"]
+note = "Also a button in the project rail, between Automations and Usage. Lists pending and failed scheduled messages of all projects (GET /api/scheduled-sends): time, project, agent and model, the text, and for failed ones the reason. Pending rows: Send now, Cancel (after asking). Failed rows: Copy text, Dismiss. A failed message stays until dismissed; a failure also notifies 'Scheduled message not sent'. Scheduling itself happens only in the composer (schedule.open). Desktop only."
 
 [[command]]
 id = "sessions.automation_filter"
