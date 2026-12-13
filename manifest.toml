@@ -2651,7 +2651,7 @@ slash = "automations"
 when = ["has_project"]
 unavailable_reason = "Open a project first."
 placement = ["palette", "composer", "sidebar"]
-note = "Also a button in the project rail, above Scheduled and Usage. Scheduled, condition-gated agent runs of this project or all projects (docs/automations.md). Enter shows an automation's details and recent checks, Space pauses or resumes it, r checks it now, o opens its newest run, e opens its file in the editor, d deletes it (after asking), a switches between this project and all projects."
+note = "Also a button in the project rail, above Scheduled and Usage, shown only while an automation exists. Scheduled, condition-gated agent runs of this project or all projects (docs/automations.md). Enter shows an automation's details and recent checks, Space pauses or resumes it, r checks it now, o opens its newest run, e opens its file in the editor, d deletes it (after asking), a switches between this project and all projects."
 
 [[command]]
 id = "schedule.open"
@@ -2661,7 +2661,7 @@ slash = "schedule"
 when = ["has_project"]
 unavailable_reason = "Open a project first."
 placement = ["palette", "composer"]
-note = "Puts the new-session composer in schedule mode (also the clock button next to Send; from an existing session it opens the new-session composer first). Alt+Up moves from the composer to the strip above it, which holds Project (default: the current project) and Send at: In 1 hour, In 2 hours, Tomorrow 09:00, When <provider> usage resets (only when the selected model's provider reports a reset time) and Custom…, with the resolved local time. Agent, model and effort are the composer's own choices; a model is required. The Send button reads Schedule; Enter schedules; Esc or the strip's × leaves schedule mode and keeps the text. At that time Core starts a new session with those choices and sends the message as its first prompt (docs/scheduled-sends.md). Pending sends of the project show as a Scheduled group at the top of the session sidebar; a row's menu has Send now and Cancel (after asking). Desktop only; the phone has no schedule surface."
+note = "Puts the new-session composer in schedule mode (a slash command only, with no composer button; from an existing session it opens the new-session composer first). Alt+Up moves from the composer to the strip above it, which holds Project (default: the current project) and Send at: In 1 hour, In 2 hours, Tomorrow 09:00, When <provider> usage resets (only when the selected model's provider reports a reset time) and Custom…, with the resolved local time. Agent, model and effort are the composer's own choices; a model is required. The Send button reads Schedule; Enter schedules; Esc or the strip's × leaves schedule mode and keeps the text. At that time Core starts a new session with those choices and sends the message as its first prompt (docs/scheduled-sends.md). Pending sends of the project show as a Scheduled group at the top of the session sidebar; a row's menu has Send now and Cancel (after asking). Desktop only; the phone has no schedule surface."
 
 [[command]]
 id = "scheduled.open"
@@ -2670,7 +2670,7 @@ category = "sessions"
 slash = "scheduled"
 when = ["always"]
 placement = ["palette", "composer", "sidebar"]
-note = "Also a button in the project rail, between Automations and Usage. Lists pending and failed scheduled messages of all projects (GET /api/scheduled-sends): time, project, agent and model, the text, and for failed ones the reason. Pending rows: Send now, Cancel (after asking). Failed rows: Copy text, Dismiss. A failed message stays until dismissed; a failure also notifies 'Scheduled message not sent'. Scheduling itself happens only in the composer (schedule.open). Desktop only."
+note = "Also a button in the project rail, between Automations and Usage, shown only while a scheduled message is pending or failed. Lists pending and failed scheduled messages of all projects (GET /api/scheduled-sends): time, project, agent and model, the text, and for failed ones the reason. Pending rows: Send now, Cancel (after asking). Failed rows: Copy text, Dismiss. A failed message stays until dismissed; a failure also notifies 'Scheduled message not sent'. Scheduling itself happens only in the composer (schedule.open). Desktop only."
 
 [[command]]
 id = "sessions.automation_filter"
