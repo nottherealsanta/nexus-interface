@@ -2261,7 +2261,9 @@ id = "model.effort"
 title = "Change effort"
 category = "model"
 slash = "effort"
+keys = { tui = "ctrl+t", nsh = "ctrl+t" }
 leader = ["t"]
+key_context = "global"
 when = ["has_project"]
 unavailable_reason = "Open a project first."
 placement = ["palette", "composer"]
