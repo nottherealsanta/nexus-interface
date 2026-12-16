@@ -856,9 +856,27 @@ label = "Mode"
 kind = "choice"
 scope = "core"
 clients = "both"
-default = "pipeline"
-options = ["pipeline", "live"]
-note = "pipeline: local speech. live: GPT-Live over ChatGPT, experimental; silent on iOS/desktop, headphones in the TUI."
+default = "lfm"
+options = ["lfm", "live", "pipeline"]
+note = "lfm: local LFM voice. live: GPT-Live over ChatGPT. pipeline: separate speech to text and speech synthesis."
+
+[[settings.section.row]]
+id = "manager.lfm_warm"
+label = "Keep LFM warm"
+kind = "toggle"
+scope = "core"
+clients = "both"
+default = false
+note = "Keep the local LFM server and models resident while Core runs."
+
+[[settings.section.row]]
+id = "manager.live_warm"
+label = "Prepare GPT-Live"
+kind = "toggle"
+scope = "core"
+clients = "both"
+default = false
+note = "Prepare the local WebRTC peer ahead of GPT-Live calls."
 
 [[settings.section.row]]
 id = "manager.model"
