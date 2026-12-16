@@ -3305,6 +3305,15 @@ placement = ["palette"]
 note = "Ensure and open the current persistent backend Manager session inside Nexus, read-only for debugging. Creates no model or audio call; reconnecting audio reuses the session. Follow existing episode rollover."
 
 [[command]]
+id = "manager.all_sessions"
+title = "View all Manager sessions"
+category = "manager"
+slash = "manager-sessions"
+when = ["always"]
+placement = ["stage", "palette"]
+note = "The button below Open Manager session in the dropdown. Closes the dropdown and lists every Manager session in the sessions sidebar, newest first (the General list; there is no General entry in the project rail). Picking a project in the rail leaves the list."
+
+[[command]]
 id = "manager.talk"
 title = "Talk to the Manager"
 category = "manager"
