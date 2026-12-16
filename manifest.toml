@@ -871,12 +871,12 @@ note = "Keep the local LFM server and models resident while Core runs."
 
 [[settings.section.row]]
 id = "manager.live_warm"
-label = "Prepare GPT-Live"
+label = "Keep Codex voice warm"
 kind = "toggle"
 scope = "core"
 clients = "both"
 default = false
-note = "Prepare the local WebRTC peer ahead of GPT-Live calls."
+note = "Prepare the GPT-Live (Codex voice) connection ahead of calls."
 
 [[settings.section.row]]
 id = "manager.model"
