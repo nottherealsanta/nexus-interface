@@ -799,6 +799,43 @@ clients = "both"
 default = true
 note = "Double-tap or hold Option to dictate; the TUI loses dead keys and Option-composed characters."
 
+# Wake word (plan 83): desktop only. The phone omits these rows because they
+# are not listed in [settings.mobile].
+[[settings.section.row]]
+id = "dictation.wake"
+label = "Listen for wake word"
+kind = "toggle"
+scope = "client"
+clients = "both"
+default = false
+note = "Start dictation when you say “Nexus” or “Hey Nexus”. Desktop only; audio stays on this Mac."
+
+[[settings.section.row]]
+id = "dictation.wake_nexus"
+label = "Wake on “Nexus”"
+kind = "toggle"
+scope = "client"
+clients = "both"
+default = true
+
+[[settings.section.row]]
+id = "dictation.wake_hey_nexus"
+label = "Wake on “Hey Nexus”"
+kind = "toggle"
+scope = "client"
+clients = "both"
+default = true
+
+[[settings.section.row]]
+id = "dictation.wake_sensitivity"
+label = "Wake sensitivity"
+kind = "choice"
+scope = "client"
+clients = "both"
+default = "normal"
+options = ["low", "normal", "high"]
+note = "Higher hears you more easily but wakes by mistake more often."
+
 [[settings.section]]
 id = "manager"
 label = "Manager"
@@ -1250,6 +1287,10 @@ lines = [
 "recorder.announce.started" = "Recording started"
 "recorder.announce.stopped" = "Recording stopped. Audio saved."
 "recorder.announce.interrupted" = "Recording interrupted"
+
+# Wake word header status (desktop only): uses the existing status.info token.
+"wake.header.listening" = "Listening"
+"wake.header.elsewhere" = "Listening elsewhere"
 
 # --- Commands -----------------------------------------------------------------
 # `leader` is the Ctrl+X leader sequence old Nexus bound in the TUI. NSH's keymap

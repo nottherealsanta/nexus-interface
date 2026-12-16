@@ -1,0 +1,11 @@
+{
+  "content_key": "enter",
+  "return_key": "left",
+  "tui_return_key": "tab",
+  "next_section_key": "down",
+  "next_section": "dictation",
+  "search_key": "/",
+  "search_query": "wake",
+  "search_row": "dictation.wake",
+  "search_path": "Voice and speech"
+}
