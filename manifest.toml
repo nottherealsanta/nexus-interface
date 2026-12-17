@@ -345,7 +345,7 @@ sections = ["appearance", "providers", "dictation", "manager", "notifications", 
 rows = [
   "appearance.theme", "appearance.animations", "appearance.session_scope", "appearance.show_archived",
   "dictation.stt_model", "dictation.stt_download", "dictation.tts_model", "dictation.tts_download",
-  "manager.enabled", "manager.mode", "manager.model", "manager.proactive", "manager.privacy",
+  "manager.enabled", "manager.mode", "manager.model", "manager.privacy",
   "notifications.sound",
   "about.versions", "about.daemon",
 ]
@@ -896,16 +896,6 @@ clients = "both"
 default = "medium"
 options = ["low", "medium", "high", "xhigh"]
 note = "Reasoning effort used for Manager turns."
-
-[[settings.section.row]]
-id = "manager.proactive"
-label = "Speak up unprompted"
-kind = "choice"
-scope = "core"
-clients = "both"
-default = "attention"
-options = ["off", "attention", "all"]
-note = "Off never speaks first; attention covers approvals, questions and failures; all adds finished sessions."
 
 [[settings.section.row]]
 id = "manager.privacy"

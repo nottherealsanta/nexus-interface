@@ -58,22 +58,6 @@
       "absent": ["cut"]
     },
     {
-      "name": "approval, unfocused (proactive)",
-      "card": {
-        "id": "card-approval-proactive",
-        "type": "approval",
-        "focused": false,
-        "session_id": "s_mig02",
-        "handle": "migration",
-        "approval_id": "ap_2",
-        "summary": "Wants to run a shell command",
-        "detail": "alembic upgrade head",
-        "clipped": false
-      },
-      "expect": ["migration", "alembic upgrade head"],
-      "absent": ["cut"]
-    },
-    {
       "name": "approval, clipped diff",
       "card": {
         "id": "card-approval-clipped",
