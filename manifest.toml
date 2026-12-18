@@ -856,18 +856,18 @@ label = "Mode"
 kind = "choice"
 scope = "core"
 clients = "both"
-default = "lfm"
-options = ["lfm", "live", "pipeline"]
-note = "lfm: local LFM voice. live: GPT-Live over ChatGPT. pipeline: separate speech to text and speech synthesis."
+default = "duplex"
+options = ["duplex", "live"]
+note = "duplex: self-hosted AmphionLive over SSH. live: GPT-Live over ChatGPT."
 
 [[settings.section.row]]
-id = "manager.lfm_warm"
-label = "Keep LFM warm"
-kind = "toggle"
+id = "manager.duplex_host"
+label = "AmphionLive SSH host"
+kind = "text"
 scope = "core"
 clients = "both"
-default = false
-note = "Keep the local LFM server and models resident while Core runs."
+default = "hamming"
+note = "SSH host alias as seen by Nexus Core; the model runs on that host."
 
 [[settings.section.row]]
 id = "manager.live_warm"
