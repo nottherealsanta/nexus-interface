@@ -1421,6 +1421,40 @@ when = ["always"]
 placement = ["palette"]
 
 [[command]]
+id = "view.zoom_in"
+title = "Zoom in"
+category = "app"
+keys = { nsh = "cmd+=" }
+key_aliases = { nsh = ["cmd+shift+="] }
+key_context = "global"
+when = ["always"]
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: zooms the whole UI in one browser-like step (50% to 200%). Cmd++ (Cmd+Shift+=) also zooms in. The level persists in client preferences."
+
+[[command]]
+id = "view.zoom_out"
+title = "Zoom out"
+category = "app"
+keys = { nsh = "cmd+-" }
+key_context = "global"
+when = ["always"]
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: zooms the whole UI out one browser-like step (50% to 200%). The level persists in client preferences."
+
+[[command]]
+id = "view.zoom_reset"
+title = "Reset zoom"
+category = "app"
+keys = { nsh = "cmd+0" }
+key_context = "global"
+when = ["always"]
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: resets the whole UI zoom to 100%. The level persists in client preferences."
+
+[[command]]
 id = "app.start_daemon"
 title = "Start Nexus Core"
 category = "connection"
@@ -1808,7 +1842,7 @@ placement = ["palette", "sidebar"]
 id = "sidebar.focus"
 title = "Focus sidebar"
 category = "navigation"
-keys = { tui = "alt+h", nsh = "cmd+0" }
+keys = { tui = "alt+h", nsh = "cmd+shift+0" }
 key_context = "global"
 when = ["always"]
 placement = ["palette"]
