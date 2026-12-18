@@ -858,16 +858,16 @@ scope = "core"
 clients = "both"
 default = "duplex"
 options = ["duplex", "live"]
-note = "duplex: self-hosted AmphionLive over SSH. live: GPT-Live over ChatGPT."
+note = "duplex: self-hosted Nexus Full Duplex. live: GPT-Live over ChatGPT."
 
 [[settings.section.row]]
-id = "manager.duplex_host"
-label = "AmphionLive SSH host"
+id = "manager.duplex_url"
+label = "Nexus Full Duplex URL"
 kind = "text"
 scope = "core"
 clients = "both"
-default = "hamming"
-note = "SSH host alias as seen by Nexus Core; the model runs on that host."
+default = "ws://127.0.0.1:8765/voice"
+note = "WebSocket endpoint as seen by Nexus Core. You can host it on this machine or elsewhere."
 
 [[settings.section.row]]
 id = "manager.live_warm"
