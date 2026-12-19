@@ -216,6 +216,33 @@
     {
       "id": "c6",
       "seq": 6,
+      "created": 1797657580,
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "tool_call",
+          "id": "call_status",
+          "name": "bash",
+          "arguments": "{\"command\":\"git status --short\"}"
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "seq": 7,
+      "created": 1797657581,
+      "role": "tool",
+      "parts": [
+        {
+          "type": "tool_result",
+          "call_id": "call_status",
+          "output": " M nexus/uploader.py"
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "seq": 8,
       "created": 1797657590,
       "role": "assistant",
       "parts": [
@@ -241,9 +268,60 @@
       ]
     },
     {
-      "id": "h2",
+      "id": "h1a",
       "seq": 2,
       "created": 1797657606,
+      "role": "assistant",
+      "origin": "handoff_tail",
+      "notices": [
+        {
+          "kind": "handoff_tail",
+          "from": "ses_child",
+          "turns": 1,
+          "steps": 2,
+          "partial": true
+        }
+      ],
+      "parts": [
+        {
+          "type": "tool_call",
+          "id": "call_status",
+          "name": "bash",
+          "arguments": "{\"command\":\"git status --short\"}"
+        }
+      ]
+    },
+    {
+      "id": "h1b",
+      "seq": 3,
+      "created": 1797657607,
+      "role": "tool",
+      "origin": "handoff_tail",
+      "parts": [
+        {
+          "type": "tool_result",
+          "call_id": "call_status",
+          "output": " M nexus/uploader.py"
+        }
+      ]
+    },
+    {
+      "id": "h1c",
+      "seq": 4,
+      "created": 1797657608,
+      "role": "assistant",
+      "origin": "handoff_tail",
+      "parts": [
+        {
+          "type": "text",
+          "text": "The retry path is implemented and the quick check is still running; the context is nearly full, so handing off."
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "seq": 5,
+      "created": 1797657609,
       "role": "user",
       "parts": [
         {
@@ -254,7 +332,7 @@
     },
     {
       "id": "h3",
-      "seq": 3,
+      "seq": 6,
       "created": 1797657620,
       "role": "assistant",
       "parts": [
@@ -338,6 +416,8 @@
     "Retry handling in the uploader is nearly done.",
     "Sub agents carried: ses_grand (quick, \"Check retry tests\", running)",
     "Not carried: ses_scout (scout, \"Find retry docs\", running → interrupted)",
+    "Carried from ses_child (last 2 steps)",
+    "The retry path is implemented and the quick check is still running; the context is nearly full, so handing off.",
     "Continue the task from the handoff above.",
     "Picking up from the handoff: checking the last retry edge case."
   ]

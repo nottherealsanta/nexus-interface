@@ -1144,6 +1144,10 @@ lines = [
 
 [strings]
 "subagent.continued" = "continued ×{count}"
+"subagent.carried" = "carried"
+"handoff.tail" = "Carried from {from} (last {turns} turns)"
+"handoff.tail.steps" = "Carried from {from} (last {steps} steps)"
+"handoff.omitted" = "Recent turns not carried (too large: {tokens} of {limit} tokens)"
 "git.empty" = "No changes"
 "git.summary.one" = "{files} file changed · +{added} −{removed}"
 "git.summary.many" = "{files} files changed · +{added} −{removed}"
