@@ -1,0 +1,83 @@
+{
+  "name": "Manager card modal",
+  "scrim_percent": 40,
+  "modal_opaque": true,
+  "escape_dismiss": true,
+  "outside_click_dismiss": true,
+  "escape_keeps_audio": true,
+  "user_talk_auto_dismiss": true,
+  "sticky_kinds": ["choices", "approval", "question"],
+  "choices_stale": "That card has changed",
+  "choices_number_keys": 6,
+  "header_menu": ["Wake word", "Mute", "Reopen last card", "Open Manager session", "View all sessions"],
+  "header_menu_without_last_card": ["Wake word", "Mute", "Open Manager session", "View all sessions"],
+  "header_menu_outside_call": ["Wake word", "Reopen last card", "Open Manager session", "View all sessions"],
+  "header_menu_outside_call_without_last_card": ["Wake word", "Open Manager session", "View all sessions"],
+  "indicator_rows": 1,
+  "indicator_start": "Start",
+  "indicator_stop": "Stop",
+  "start_audio": false,
+  "cards": [
+    {
+      "name": "markdown",
+      "card": {
+        "id": "card-markdown",
+        "kind": "markdown",
+        "type": "markdown",
+        "focused": true,
+        "title": "Release notes",
+        "markdown": "# Release notes\n\nThe migration adds `expires_at` and backfills it in batches.\n\n- Run `alembic upgrade head`\n- Then `pytest -q`",
+        "clipped": false
+      },
+      "expect": ["Release notes", "migration adds", "alembic upgrade head", "pytest -q"],
+      "absent": ["cut"]
+    },
+    {
+      "name": "diff",
+      "card": {
+        "id": "card-diff",
+        "kind": "diff",
+        "type": "diff",
+        "focused": true,
+        "title": "Uncommitted changes",
+        "handle": "auth-refactor",
+        "path": "db.py",
+        "diff": "--- a/db.py\n+++ b/db.py\n@@ -1,3 +1,4 @@\n def upgrade():\n-    create_table()\n+    add_expires_at()\n+    backfill_batches(500)\n",
+        "clipped": false
+      },
+      "expect": ["Uncommitted changes", "auth-refactor", "--- a/db.py", "+++ b/db.py", "-    create_table()", "+    add_expires_at()"],
+      "absent": ["cut"]
+    },
+    {
+      "name": "choices",
+      "card": {
+        "id": "card-choices",
+        "kind": "choices",
+        "type": "choices",
+        "focused": true,
+        "title": "Deployment target",
+        "prompt": "Where should the migration run?",
+        "options": ["Staging", "Production", "Not yet"]
+      },
+      "expect": ["Deployment target", "Where should the migration run?", "1", "Staging", "2", "Production", "3", "Not yet"],
+      "absent": ["cut"]
+    },
+    {
+      "name": "sessions",
+      "card": {
+        "id": "card-sessions",
+        "kind": "sessions",
+        "type": "sessions",
+        "focused": true,
+        "title": "Matching sessions",
+        "rows": [
+          { "n": 1, "session_id": "s_auth01", "handle": "auth-refactor", "title": "Refactor auth to tokens", "project": "nexus", "state": "waiting", "why": "matched \"auth\"" },
+          { "n": 2, "session_id": "s_mig02", "handle": "migration", "title": "Add expires_at column", "project": "nexus", "state": "waiting", "why": "matched \"migrate\"" }
+        ],
+        "more": 3
+      },
+      "expect": ["Matching sessions", "1 auth-refactor", "2 migration", "matched \"auth\"", "+3 more"],
+      "absent": ["cut"]
+    }
+  ]
+}
