@@ -238,6 +238,10 @@ order = 1
 id = "subagents"
 label = "Subagents"
 order = 2
+[[navigation.right_sidebar.section]]
+id = "inspector"
+label = "Inspector"
+order = 3
 
 [navigation.centre]
 # Exactly one centre view at a time.
@@ -1828,6 +1832,17 @@ key_context = "global"
 when = ["always"]
 placement = ["palette", "header", "menu"]
 note = "Trailing edge of the workspace header; stays visible when the sidebar is closed."
+
+[[command]]
+id = "inspector.toggle_panel"
+title = "Toggle inspector panel"
+category = "inspect"
+keys = { tui = "alt+i", nsh = "cmd+alt+i" }
+key_context = "global"
+when = ["has_session"]
+unavailable_reason = "Open a session first."
+placement = ["palette", "menu"]
+note = "Opens the right sidebar on its Inspector section for the selected session (model, token and timing stats, current/last request and recent steps and tool calls; each row opens the full inspector at that record), or closes the sidebar when it is already showing it. The choice is remembered. Auto-collapses (without changing the remembered choice) when the conversation column would fall under its useful minimum: 560 px in Rune, 60 columns in the TUI."
 
 [[command]]
 id = "sidebar.tab.sessions"
