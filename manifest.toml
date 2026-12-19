@@ -808,7 +808,7 @@ kind = "toggle"
 scope = "client"
 clients = "both"
 default = false
-note = "Start dictation when you say “Nexus” or “Hey Nexus”. Desktop only; audio stays on this Mac."
+note = "Start the Manager voice call when you say “Nexus” or “Hey Nexus”. Desktop only; audio stays on this Mac."
 
 [[settings.section.row]]
 id = "dictation.wake_nexus"
@@ -835,6 +835,14 @@ clients = "both"
 default = "normal"
 options = ["low", "normal", "high"]
 note = "Higher hears you more easily but wakes by mistake more often."
+
+[[settings.section.row]]
+id = "dictation.wake_acknowledgements"
+label = "Wake reply phrases"
+kind = "text"
+scope = "core"
+clients = "both"
+note = "Said right after the wake word, one picked at random. Empty to turn off."
 
 [[settings.section]]
 id = "manager"
