@@ -1,0 +1,313 @@
+{
+  "root": "ses_root",
+  "child": "ses_child",
+  "grandchild": "ses_grand",
+  "fork": "ses_fork",
+  "sessions": [
+    {
+      "id": "ses_root",
+      "project_id": "prj_1",
+      "directory": "/work/demo",
+      "title": "Add retry handling",
+      "agent": "orchestrate",
+      "launched_by": "user",
+      "model": "anthropic/claude-opus-4.6",
+      "effort": "high",
+      "status": "busy",
+      "created": 1797657010,
+      "updated": 1797657140,
+      "revision": 1,
+      "archived": 0
+    },
+    {
+      "id": "ses_child",
+      "project_id": "prj_1",
+      "directory": "/work/demo",
+      "title": "Add retry handling to the uploader",
+      "agent": "build",
+      "parent_id": "ses_root",
+      "parent_call_id": "call_build",
+      "launched_by": "agent",
+      "model": "anthropic/claude-sonnet-4.6",
+      "effort": "high",
+      "status": "busy",
+      "created": 1797657020,
+      "updated": 1797657138,
+      "revision": 1,
+      "archived": 0
+    },
+    {
+      "id": "ses_grand",
+      "project_id": "prj_1",
+      "directory": "/work/demo",
+      "title": "Check retry tests",
+      "agent": "quick",
+      "parent_id": "ses_child",
+      "parent_call_id": "call_quick",
+      "launched_by": "agent",
+      "model": "anthropic/claude-haiku-4.5",
+      "effort": "low",
+      "status": "idle",
+      "created": 1797657040,
+      "updated": 1797657090,
+      "revision": 1,
+      "archived": 0
+    },
+    {
+      "id": "ses_fork",
+      "project_id": "prj_1",
+      "directory": "/work/demo",
+      "title": "Review retry edge cases",
+      "agent": "build",
+      "parent_id": "ses_child",
+      "parent_call_id": "call_fork",
+      "launched_by": "agent",
+      "model": "anthropic/claude-sonnet-4.6",
+      "effort": "high",
+      "status": "busy",
+      "created": 1797657110,
+      "updated": 1797657136,
+      "revision": 1,
+      "archived": 0,
+      "fork": {
+        "parent_id": "ses_child",
+        "inherited": 4
+      }
+    }
+  ],
+  "messages": [
+    {
+      "id": "m1",
+      "seq": 1,
+      "created": 1797657010,
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "Add retry handling to the uploader."
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "seq": 2,
+      "created": 1797657015,
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "tool_call",
+          "id": "call_build",
+          "name": "session",
+          "arguments": "{\"agent\":\"build\",\"title\":\"Add retry handling to the uploader\",\"prompt\":\"Add retry handling to the uploader. Run the tests.\",\"wait\":false}"
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "seq": 3,
+      "created": 1797657016,
+      "role": "tool",
+      "parts": [
+        {
+          "type": "tool_result",
+          "call_id": "call_build",
+          "output": "Started sub agent ses_child (agent build). Its answer will arrive as a message when it finishes and starts a new turn for you; continue with other work, or end your turn if there is none (do not sleep or poll)."
+        }
+      ]
+    }
+  ],
+  "child_messages": [
+    {
+      "id": "c1",
+      "seq": 1,
+      "created": 1797657020,
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "Add retry handling to the uploader. Run the tests."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "seq": 2,
+      "created": 1797657025,
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "tool_call",
+          "id": "call_quick",
+          "name": "session",
+          "arguments": "{\"agent\":\"quick\",\"title\":\"Check retry tests\",\"prompt\":\"Check the retry tests in tests/test_uploader.py.\",\"wait\":false}"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "seq": 3,
+      "created": 1797657026,
+      "role": "tool",
+      "parts": [
+        {
+          "type": "tool_result",
+          "call_id": "call_quick",
+          "output": "Started sub agent ses_grand (agent quick). Its answer will arrive as a message when it finishes and starts a new turn for you; continue with other work, or end your turn if there is none (do not sleep or poll)."
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "seq": 4,
+      "created": 1797657095,
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "[Notification: sub agent finished]\nSub agent ses_grand (agent quick) finished.\n\nThe retry tests pass: 4 passed.\n\n[Sub agent size: context 12% full, 30 steps; with its sub agents 2.1M tokens]"
+        }
+      ],
+      "notices": [
+        {
+          "kind": "subagent",
+          "state": "finished",
+          "session_id": "ses_grand",
+          "agent": "quick",
+          "title": "Check retry tests",
+          "model": "anthropic/claude-haiku-4.5",
+          "effort": "low",
+          "duration": 50
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "seq": 5,
+      "created": 1797657100,
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "tool_call",
+          "id": "call_fork",
+          "name": "fork",
+          "arguments": "{\"title\":\"Review retry edge cases\",\"prompt\":\"Review the retry edge cases in the uploader while I finish the implementation.\",\"wait\":false}"
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "seq": 6,
+      "created": 1797657101,
+      "role": "tool",
+      "parts": [
+        {
+          "type": "tool_result",
+          "call_id": "call_fork",
+          "output": "Started sub agent ses_fork (fork). Its answer will arrive as a message when it finishes and starts a new turn for you; continue with other work, or end your turn if there is none (do not sleep or poll)."
+        }
+      ]
+    }
+  ],
+  "grandchild_messages": [
+    {
+      "id": "g1",
+      "seq": 1,
+      "created": 1797657040,
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "Check the retry tests in tests/test_uploader.py."
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "seq": 2,
+      "created": 1797657045,
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "tool_call",
+          "id": "call_tests",
+          "name": "bash",
+          "arguments": "{\"command\":\"uv run pytest -q tests/test_uploader.py\"}"
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "seq": 3,
+      "created": 1797657060,
+      "role": "tool",
+      "parts": [
+        {
+          "type": "tool_result",
+          "call_id": "call_tests",
+          "output": "4 passed in 1.2s"
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "seq": 4,
+      "created": 1797657088,
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "text",
+          "text": "The retry tests pass: 4 passed."
+        }
+      ]
+    }
+  ],
+  "fork_messages": [
+    {
+      "id": "f1",
+      "seq": 1,
+      "created": 1797657110,
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "[Nexus fork] You are in a forked session of ses_child. Review the retry edge cases in the uploader while I finish the implementation."
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "seq": 2,
+      "created": 1797657115,
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "reasoning",
+          "summary": "**Reviewing retry edge cases**"
+        }
+      ]
+    }
+  ],
+  "notice": "c4",
+  "expect": [
+    "Build",
+    "Add retry handling to the uploader",
+    "Background"
+  ],
+  "expect_child": [
+    "Quick · Check retry tests",
+    "Fork",
+    "Review retry edge cases",
+    "Background"
+  ],
+  "expect_grandchild": [
+    "Check retry tests",
+    "Check the retry tests in tests/test_uploader.py.",
+    "The retry tests pass: 4 passed."
+  ],
+  "expect_notice": [
+    "The retry tests pass: 4 passed.",
+    "[Sub agent size: context 12% full, 30 steps; with its sub agents 2.1M tokens]",
+    "anthropic/claude-haiku-4.5/low",
+    "50s"
+  ]
+}
