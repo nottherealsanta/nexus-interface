@@ -217,7 +217,7 @@ fork = "sky"
 # the extra text style. Role text is checked against its own background.
 [roles.user_text]
 fg = "text.primary"
-bg = "surface.raised"
+bg = "surface.panel"
 rail = "text.muted"
 label = ""              # fallback rail identifies the user when surfaces collapse
 style = ""
