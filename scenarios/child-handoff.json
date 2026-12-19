@@ -417,7 +417,7 @@
     "Sub agents carried: ses_grand (quick, \"Check retry tests\", running)",
     "Not carried: ses_scout (scout, \"Find retry docs\", running → interrupted)",
     "Carried from ses_child (last 2 steps)",
-    "The retry path is implemented and the quick check is still running; the context is nearly full, so handing off.",
+    "The retry path is implemented",
     "Continue the task from the handoff above.",
     "Picking up from the handoff: checking the last retry edge case."
   ]
