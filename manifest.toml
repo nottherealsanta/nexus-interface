@@ -2619,10 +2619,10 @@ placement = ["palette", "timeline"]
 
 [[command]]
 id = "copy.file_path"
-title = "Copy file path"
+title = "Copy Path"
 category = "copy"
-when = ["focus.file"]
-unavailable_reason = "Focus a file first."
+when = ["focus.file_entry"]
+unavailable_reason = "Focus a file or folder first."
 placement = ["palette", "timeline"]
 
 [[command]]
