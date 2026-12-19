@@ -1,0 +1,344 @@
+{
+  "root": "ses_root",
+  "child": "ses_child",
+  "continuation": "ses_cont",
+  "grandchild": "ses_grand",
+  "scout": "ses_scout",
+  "sessions": [
+    {
+      "id": "ses_root",
+      "project_id": "prj_1",
+      "directory": "/work/demo",
+      "title": "Add retry handling",
+      "agent": "orchestrate",
+      "launched_by": "user",
+      "model": "anthropic/claude-opus-4.6",
+      "effort": "high",
+      "status": "busy",
+      "state": null,
+      "continued_from": null,
+      "continued_to": null,
+      "created": 1797657010,
+      "updated": 1797657140,
+      "revision": 1,
+      "archived": 0
+    },
+    {
+      "id": "ses_child",
+      "project_id": "prj_1",
+      "directory": "/work/demo",
+      "title": "Add retry handling to the uploader",
+      "agent": "build",
+      "parent_id": "ses_root",
+      "parent_call_id": "call_build",
+      "launched_by": "agent",
+      "model": "anthropic/claude-sonnet-4.6",
+      "effort": "high",
+      "status": "idle",
+      "state": "handed_off",
+      "continued_from": null,
+      "continued_to": "ses_cont",
+      "created": 1797657020,
+      "updated": 1797657600,
+      "revision": 1,
+      "archived": 0
+    },
+    {
+      "id": "ses_cont",
+      "project_id": "prj_1",
+      "directory": "/work/demo",
+      "title": "Add retry handling to the uploader",
+      "agent": "build",
+      "parent_id": "ses_root",
+      "parent_call_id": null,
+      "launched_by": "agent",
+      "model": "anthropic/claude-sonnet-4.6",
+      "effort": "high",
+      "status": "busy",
+      "state": null,
+      "continued_from": "ses_child",
+      "continued_to": null,
+      "created": 1797657605,
+      "updated": 1797657640,
+      "revision": 1,
+      "archived": 0
+    },
+    {
+      "id": "ses_grand",
+      "project_id": "prj_1",
+      "directory": "/work/demo",
+      "title": "Check retry tests",
+      "agent": "quick",
+      "parent_id": "ses_child",
+      "parent_call_id": "call_quick",
+      "launched_by": "agent",
+      "model": "anthropic/claude-haiku-4.5",
+      "effort": "low",
+      "status": "busy",
+      "state": null,
+      "continued_from": null,
+      "continued_to": null,
+      "carried_to": "ses_cont",
+      "created": 1797657040,
+      "updated": 1797657130,
+      "revision": 1,
+      "archived": 0
+    },
+    {
+      "id": "ses_scout",
+      "project_id": "prj_1",
+      "directory": "/work/demo",
+      "title": "Find retry docs",
+      "agent": "scout",
+      "parent_id": "ses_child",
+      "parent_call_id": "call_scout",
+      "launched_by": "agent",
+      "model": "anthropic/claude-haiku-4.5",
+      "effort": "low",
+      "status": "idle",
+      "state": null,
+      "continued_from": null,
+      "continued_to": null,
+      "created": 1797657050,
+      "updated": 1797657300,
+      "revision": 1,
+      "archived": 0
+    }
+  ],
+  "messages": [
+    {
+      "id": "m1",
+      "seq": 1,
+      "created": 1797657010,
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "Add retry handling to the uploader."
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "seq": 2,
+      "created": 1797657015,
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "tool_call",
+          "id": "call_build",
+          "name": "session",
+          "arguments": "{\"agent\":\"build\",\"title\":\"Add retry handling to the uploader\",\"prompt\":\"Add retry handling to the uploader. Run the tests.\",\"wait\":false}"
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "seq": 3,
+      "created": 1797657016,
+      "role": "tool",
+      "parts": [
+        {
+          "type": "tool_result",
+          "call_id": "call_build",
+          "output": "Started sub agent ses_child (agent build). Its answer will arrive as a message when it finishes and starts a new turn for you; continue with other work, or end your turn if there is none (do not sleep or poll)."
+        }
+      ]
+    }
+  ],
+  "child_messages": [
+    {
+      "id": "c1",
+      "seq": 1,
+      "created": 1797657020,
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "Add retry handling to the uploader. Run the tests."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "seq": 2,
+      "created": 1797657025,
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "tool_call",
+          "id": "call_quick",
+          "name": "session",
+          "arguments": "{\"agent\":\"quick\",\"title\":\"Check retry tests\",\"prompt\":\"Check the retry tests in tests/test_uploader.py.\",\"wait\":false}"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "seq": 3,
+      "created": 1797657026,
+      "role": "tool",
+      "parts": [
+        {
+          "type": "tool_result",
+          "call_id": "call_quick",
+          "output": "Started sub agent ses_grand (agent quick). Its answer will arrive as a message when it finishes and starts a new turn for you; continue with other work, or end your turn if there is none (do not sleep or poll)."
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "seq": 4,
+      "created": 1797657030,
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "tool_call",
+          "id": "call_scout",
+          "name": "session",
+          "arguments": "{\"agent\":\"scout\",\"title\":\"Find retry docs\",\"prompt\":\"Find the retry documentation and list the relevant paths.\",\"wait\":false}"
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "seq": 5,
+      "created": 1797657031,
+      "role": "tool",
+      "parts": [
+        {
+          "type": "tool_result",
+          "call_id": "call_scout",
+          "output": "Started sub agent ses_scout (agent scout). Its answer will arrive as a message when it finishes and starts a new turn for you; continue with other work, or end your turn if there is none (do not sleep or poll)."
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "seq": 6,
+      "created": 1797657590,
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "text",
+          "text": "The retry path is implemented and the quick check is still running; the context is nearly full, so handing off."
+        }
+      ]
+    }
+  ],
+  "continuation_messages": [
+    {
+      "id": "h1",
+      "seq": 1,
+      "created": 1797657605,
+      "role": "user",
+      "delivery": "handoff",
+      "parts": [
+        {
+          "type": "text",
+          "text": "[Handoff from session ses_child]\n\n## Retry handling in the uploader is nearly done.\n\nSub agents carried: ses_grand (quick, \"Check retry tests\", running)\nNot carried: ses_scout (scout, \"Find retry docs\", running → interrupted)"
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "seq": 2,
+      "created": 1797657606,
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "Continue the task from the handoff above."
+        }
+      ]
+    },
+    {
+      "id": "h3",
+      "seq": 3,
+      "created": 1797657620,
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "text",
+          "text": "Picking up from the handoff: checking the last retry edge case."
+        },
+        {
+          "type": "tool_call",
+          "id": "call_check",
+          "name": "bash",
+          "arguments": "{\"command\":\"uv run pytest -q tests/test_uploader.py\"}"
+        }
+      ]
+    }
+  ],
+  "grandchild_messages": [
+    {
+      "id": "g1",
+      "seq": 1,
+      "created": 1797657040,
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "Check the retry tests in tests/test_uploader.py."
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "seq": 2,
+      "created": 1797657045,
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "tool_call",
+          "id": "call_tests",
+          "name": "bash",
+          "arguments": "{\"command\":\"uv run pytest -q tests/test_uploader.py\"}"
+        }
+      ]
+    }
+  ],
+  "scout_messages": [
+    {
+      "id": "s1",
+      "seq": 1,
+      "created": 1797657050,
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "Find the retry documentation and list the relevant paths."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "seq": 2,
+      "created": 1797657055,
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "tool_call",
+          "id": "call_docs",
+          "name": "grep",
+          "arguments": "{\"pattern\":\"retry\"}"
+        }
+      ]
+    }
+  ],
+  "expect": [
+    "Build",
+    "Add retry handling to the uploader",
+    "Background",
+    "continued ×1"
+  ],
+  "expect_continuation": [
+    "Continued from",
+    "Retry handling in the uploader is nearly done.",
+    "Sub agents carried: ses_grand (quick, \"Check retry tests\", running)",
+    "Not carried: ses_scout (scout, \"Find retry docs\", running → interrupted)",
+    "Continue the task from the handoff above.",
+    "Picking up from the handoff: checking the last retry edge case."
+  ]
+}

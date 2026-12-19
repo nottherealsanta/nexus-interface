@@ -1143,6 +1143,7 @@ lines = [
 # are separate keys (`.one`, `.many`). Only migrated strings live here.
 
 [strings]
+"subagent.continued" = "continued ×{count}"
 "git.empty" = "No changes"
 "git.summary.one" = "{files} file changed · +{added} −{removed}"
 "git.summary.many" = "{files} files changed · +{added} −{removed}"
