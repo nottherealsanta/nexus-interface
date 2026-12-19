@@ -45,6 +45,10 @@ pub mod scenarios {
 /// caller's clock.
 pub mod dictation_fx;
 
+/// The wake chime: a short beep the clients play the instant the wake word is
+/// detected, before the spoken reply.
+pub mod wake_fx;
+
 #[cfg(test)]
 mod tests {
     use super::*;
