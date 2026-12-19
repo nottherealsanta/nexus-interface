@@ -857,8 +857,8 @@ kind = "choice"
 scope = "core"
 clients = "both"
 default = "duplex"
-options = ["duplex", "live"]
-note = "duplex: self-hosted Nexus Full Duplex. live: GPT-Live over ChatGPT."
+options = ["duplex", "live", "cascade"]
+note = "duplex: self-hosted Nexus Full Duplex. live: GPT-Live over ChatGPT. cascade: local Cascade (Loyal on hamming), same client audio as duplex."
 
 [[settings.section.row]]
 id = "manager.duplex_url"
