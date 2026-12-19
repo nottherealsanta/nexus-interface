@@ -1143,6 +1143,11 @@ lines = [
 # are separate keys (`.one`, `.many`). Only migrated strings live here.
 
 [strings]
+"fork.confirm.title" = "Fork from this message"
+"fork.confirm.source" = "Message: {message}"
+"fork.confirm.destination" = "Destination: a new session with the conversation before this message. “{title}” stays unchanged."
+"fork.confirm.draft" = "The message opens in the new composer as an unsent draft. Nothing runs."
+"fork.confirm.action" = "Fork"
 "subagent.continued" = "continued ×{count}"
 "subagent.carried" = "carried"
 "handoff.tail" = "Carried from {from} (last {turns} turns)"
@@ -2574,6 +2579,17 @@ when = ["focus.user_message"]
 unavailable_reason = "Focus a user message first."
 placement = ["palette", "timeline"]
 note = "Uses OSC 52 in the TUI, system clipboard in NSH."
+
+[[command]]
+id = "message.fork"
+title = "Fork from this message"
+category = "copy"
+keys = { tui = "f", nsh = "f" }
+key_context = "turn"
+when = ["focus.turn", "!session.busy"]
+unavailable_reason = "Focus a user message in an idle session first."
+placement = ["palette", "timeline"]
+note = "Confirms, then opens a new idle session holding the conversation before the message, with that message (text, pastes, images) as an unsent draft in its composer. Nothing runs; the original session is unchanged. Not a Git snapshot and not the read-only agent fork. Core: POST /api/session/{id}/fork."
 
 [[command]]
 id = "copy.final_message"
