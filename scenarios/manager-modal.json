@@ -1,6 +1,6 @@
 {
   "name": "Manager card modal",
-  "scrim_percent": 40,
+  "scrim_percent": 55,
   "modal_opaque": true,
   "escape_dismiss": true,
   "outside_click_dismiss": true,
