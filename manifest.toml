@@ -2621,6 +2621,8 @@ placement = ["palette", "timeline"]
 id = "copy.file_path"
 title = "Copy Path"
 category = "copy"
+keys = { tui = "y", nsh = "y" }
+key_context = "sidebar.files"
 when = ["focus.file_entry"]
 unavailable_reason = "Focus a file or folder first."
 placement = ["palette", "timeline"]
