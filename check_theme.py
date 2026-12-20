@@ -123,9 +123,15 @@ def main(path, overlay=None):
             check(f"{p} text.secondary on active", cc["text.secondary"], cc["interactive.active"], tmin)
             check(f"{p} text.primary on row_selected", cc["text.primary"], cc["interactive.row_selected"], tmin)
             check(f"{p} text.secondary on row_selected", cc["text.secondary"], cc["interactive.row_selected"], tmin)
+            check(f"{p} text.primary on sidebar_selected", cc["text.primary"], cc["interactive.sidebar_selected"], tmin)
+            check(f"{p} text.secondary on sidebar_selected", cc["text.secondary"], cc["interactive.sidebar_selected"], tmin)
+            check(f"{p} text.muted on sidebar_selected", cc["text.muted"], cc["interactive.sidebar_selected"], tmin)
             for s in surfaces:
                 if cc[s] == cc["interactive.row_selected"]:
                     errors.append(f"{p}: interactive.row_selected == {s}")
+            for s in ("surface.sidebar", "interactive.hover", "border.default", "interactive.row_selected"):
+                if cc[s] == cc["interactive.sidebar_selected"]:
+                    errors.append(f"{p}: interactive.sidebar_selected == {s}")
             check(f"{p} text.muted on hover", cc["text.muted"], cc["interactive.hover"], tmin)
             check(f"{p} text.primary on hover", cc["text.primary"], cc["interactive.hover"], tmin)
             check(f"{p} on_accent on accent", cc["interactive.on_accent"], cc["interactive.accent"], tmin)

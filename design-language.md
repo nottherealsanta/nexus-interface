@@ -35,7 +35,7 @@ until its body supports scrolling; never hide confirmation text just to meet a s
 The file editor keeps its dedicated workspace geometry, and a row menu remains anchored
 to its row because it is a popover rather than a modal.
 
-**Selection is one gray fill, never a left bar.** The selected or keyboard-focused row, button, option pill, tab-like control or menu item is painted with `interactive.row_selected` across its whole width (dark `#363636`, light `#d9d9d4`; 256-colour 237/253, ANSI-16 bright black/white, monochrome reverse video). Text keeps its normal colour (bold where it already was). Informational rails (the user band, tool-group connector, toast level bar, timeline block focus bar, composer focus bar in ANSI-16/monochrome) are not selection and keep their glyphs.
+**Selection is one gray fill, never a left bar.** The selected or keyboard-focused row, button, option pill, tab-like control or menu item is painted with `interactive.row_selected` across its whole width (dark `#363636`, light `#deded9`; 256-colour 237/252, ANSI-16 bright black/white, monochrome reverse video). The selected project tile and session rows in the left sidebar use `interactive.sidebar_selected` instead: a quieter fill that reads as a selection, not as a border or divider (dark is darker than `row_selected`), with the same fallback tiers. Text keeps its normal colour (bold where it already was). Informational rails (the user band, tool-group connector, toast level bar, timeline block focus bar, composer focus bar in ANSI-16/monochrome) are not selection and keep their glyphs.
 
 Titles use the full content width, without a duplicate Esc chip. Key hints occupy the
 last row: navigation, primary action, then dismissal. Use **close** to leave a modal,
