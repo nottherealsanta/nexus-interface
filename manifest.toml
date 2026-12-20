@@ -427,6 +427,15 @@ default = true
 note = "Shows a subdued bar only while the timeline scrolls, then hides it. On by default."
 
 [[settings.section.row]]
+id = "appearance.anchor_prompt"
+label = "Pin sent message to top"
+kind = "toggle"
+scope = "client"
+clients = "both"
+default = true
+note = "When you send a message from the bottom of the timeline, scroll it to the top with room below for the reply. On by default."
+
+[[settings.section.row]]
 id = "appearance.turn_rail"
 label = "Message rail"
 kind = "toggle"
