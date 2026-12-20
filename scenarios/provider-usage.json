@@ -8,6 +8,9 @@
     {"id": "opencode", "label": "OpenCode Go", "windows": [{"label": "5-hour", "used_percent": 0, "resets_at": 18001, "period_seconds": 18000, "kind": "five_hour"}, {"label": "Weekly", "used_percent": 33, "resets_at": 302401, "period_seconds": 604800, "kind": "weekly"}, {"label": "Monthly", "used_percent": 47, "resets_at": 1728001, "period_seconds": 2592000, "kind": "monthly"}]},
     {"id": "other", "label": "Other provider", "windows": [{"label": "Chat (monthly)", "used_percent": 10}], "notes": ["Prepaid credits: $1.00"]},
     {"id": "openai", "label": "OpenAI", "windows": [], "notes": ["No plan limits; token usage is in the session totals."]},
+    {"id": "opendesign", "label": "OpenDesign", "plan": "Go", "windows": [{"label": "5-hour", "used_percent": 22, "resets_at": 12001, "period_seconds": 18000, "kind": "five_hour"}, {"label": "Weekly", "used_percent": 48, "resets_at": 300001, "period_seconds": 604800, "kind": "weekly"}, {"label": "Monthly", "used_percent": 61, "resets_at": 1720001, "period_seconds": 2592000, "kind": "monthly"}], "dashboard_url": "https://open-design.ai/cloud"},
+    {"id": "openrouter", "label": "OpenRouter", "plan": "Credits", "windows": [{"label": "Weekly", "used_percent": 38, "resets_at": 280001, "period_seconds": 604800, "kind": "weekly"}, {"label": "Monthly", "used_percent": 55, "resets_at": 1600001, "period_seconds": 2592000, "kind": "monthly"}], "dashboard_url": "https://openrouter.ai/settings/credits"},
+    {"id": "groq", "label": "Groq", "windows": [{"label": "5-hour", "used_percent": 12, "resets_at": 14001, "period_seconds": 18000, "kind": "five_hour"}]},
     {"id": "error", "label": "Unavailable provider", "windows": [], "error": "timed out"}
   ]
 }
