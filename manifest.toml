@@ -420,7 +420,7 @@ kind = "toggle"
 scope = "client"
 clients = "both"
 default = true
-note = "Shows a subdued bar only while the timeline scrolls, then hides it. On by default."
+note = "A thin line appears in the timeline's right gutter only while you hover over it or drag it. On by default."
 
 [[settings.section.row]]
 id = "appearance.anchor_prompt"
@@ -438,7 +438,7 @@ kind = "toggle"
 scope = "client"
 clients = "both"
 default = true
-note = "A right-hand rail marks your messages; click or drag it to jump or scroll."
+note = "A column of dots beside the scroll bar gives one dot per turn; click a dot to jump to that turn. On by default."
 
 [[settings.section.row]]
 id = "appearance.details"

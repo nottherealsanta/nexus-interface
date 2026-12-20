@@ -1,0 +1,24 @@
+{
+  "description": "Turn rail with nine user-side inputs, including a steer, a via Manager message and a delivered queued message.",
+  "session": "ses_turn_rail",
+  "messages": [
+    {"id": "u1", "session_id": "ses_turn_rail", "seq": 1, "created": 100.0, "role": "user", "origin": "user", "parts": [{"type": "text", "text": "First typed question about the timeline rail."}]},
+    {"id": "a1", "session_id": "ses_turn_rail", "seq": 2, "created": 101.0, "role": "assistant", "parts": [{"type": "text", "text": "First answer."}]},
+    {"id": "u2", "session_id": "ses_turn_rail", "seq": 3, "created": 110.0, "role": "user", "origin": "user", "parts": [{"type": "text", "text": "Second typed question."}]},
+    {"id": "a2", "session_id": "ses_turn_rail", "seq": 4, "created": 111.0, "role": "assistant", "parts": [{"type": "text", "text": "Second answer."}]},
+    {"id": "u_steer", "session_id": "ses_turn_rail", "seq": 5, "created": 120.0, "role": "user", "origin": "user", "delivery": "steer", "parts": [{"type": "text", "text": "A steer inside the running turn."}]},
+    {"id": "a3", "session_id": "ses_turn_rail", "seq": 6, "created": 121.0, "role": "assistant", "parts": [{"type": "text", "text": "Third answer."}]},
+    {"id": "u_manager", "session_id": "ses_turn_rail", "seq": 7, "created": 130.0, "role": "user", "origin": "manager", "parts": [{"type": "text", "text": "A message sent via Manager."}]},
+    {"id": "a4", "session_id": "ses_turn_rail", "seq": 8, "created": 131.0, "role": "assistant", "parts": [{"type": "text", "text": "Fourth answer."}]},
+    {"id": "u_queued", "session_id": "ses_turn_rail", "seq": 9, "created": 140.0, "role": "user", "origin": "user", "delivery": "queued", "parts": [{"type": "text", "text": "A queued message once delivered."}]},
+    {"id": "a5", "session_id": "ses_turn_rail", "seq": 10, "created": 141.0, "role": "assistant", "parts": [{"type": "text", "text": "Fifth answer."}]},
+    {"id": "u5", "session_id": "ses_turn_rail", "seq": 11, "created": 150.0, "role": "user", "origin": "user", "parts": [{"type": "text", "text": "Fifth typed question."}]},
+    {"id": "a6", "session_id": "ses_turn_rail", "seq": 12, "created": 151.0, "role": "assistant", "parts": [{"type": "text", "text": "Sixth answer."}]},
+    {"id": "u6", "session_id": "ses_turn_rail", "seq": 13, "created": 160.0, "role": "user", "origin": "user", "parts": [{"type": "text", "text": "Sixth typed question."}]},
+    {"id": "a7", "session_id": "ses_turn_rail", "seq": 14, "created": 161.0, "role": "assistant", "parts": [{"type": "text", "text": "Seventh answer."}]},
+    {"id": "u7", "session_id": "ses_turn_rail", "seq": 15, "created": 170.0, "role": "user", "origin": "user", "parts": [{"type": "text", "text": "Seventh typed question."}]},
+    {"id": "a8", "session_id": "ses_turn_rail", "seq": 16, "created": 171.0, "role": "assistant", "parts": [{"type": "text", "text": "Eighth answer."}]},
+    {"id": "u8", "session_id": "ses_turn_rail", "seq": 17, "created": 180.0, "role": "user", "origin": "user", "parts": [{"type": "text", "text": "Eighth typed question at the end."}]},
+    {"id": "a9", "session_id": "ses_turn_rail", "seq": 18, "created": 181.0, "role": "assistant", "parts": [{"type": "text", "text": "Ninth answer."}]}
+  ]
+}
