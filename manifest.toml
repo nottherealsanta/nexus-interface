@@ -231,13 +231,9 @@ id = "context"
 label = "Context"
 order = 1
 [[navigation.right_sidebar.section]]
-id = "subagents"
-label = "Subagents"
-order = 2
-[[navigation.right_sidebar.section]]
 id = "inspector"
 label = "Inspector"
-order = 3
+order = 2
 
 [navigation.centre]
 # Exactly one centre view at a time.
@@ -2240,7 +2236,7 @@ slash = "subagents"
 when = ["has_session"]
 unavailable_reason = "Open a session first."
 placement = ["palette"]
-note = "Open Subagents in the right sidebar; choosing a subagent opens its session."
+note = "Open the Subagents popover from the location line's Subagents chip; choosing a subagent opens its session. On a phone it opens the resources view."
 
 [[command]]
 id = "session.worktree.integrate"
