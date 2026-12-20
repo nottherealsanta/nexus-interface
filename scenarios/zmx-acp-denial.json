@@ -102,7 +102,7 @@
     "Denied by the CLI"
   ],
   "expect_open": [
-    "write_file",
+    "Write File",
     "permission denied by Nexus"
   ]
 }

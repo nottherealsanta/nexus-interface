@@ -94,7 +94,7 @@
     "ACP · Antigravity"
   ],
   "expect_open": [
-    "run_command",
+    "Run Command",
     "denied"
   ]
 }

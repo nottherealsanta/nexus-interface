@@ -21,7 +21,7 @@
     ] },
     { "id": "m4", "seq": 4, "created": 4, "role": "assistant", "parts": [{ "type": "text", "text": "Partly fixed." }] }
   ],
-  "expect": ["fix the build", "2 commands, 3 edits, 1 read", "+6", "−2", "1 denied", "Partly fixed."],
-  "absent": ["failed", "make"],
+  "expect": ["fix the build", "2 commands, 3 edits, 1 read", "+6", "−2", "1 denied", "1 failed", "Partly fixed."],
+  "absent": ["make"],
   "expect_open": ["Shell", "make", "exit 2", "Edit", "a.py", "+2", "−1", "no match in b.py", "Write", "c.py", "+3", "Read", "r.txt", "1 line", "denied", "failed"]
 }
