@@ -146,7 +146,7 @@ strong  = "#c2c3c0"
 focus   = "#a84e16"
 
 [light.interactive]
-row_selected = "#e8e8e5"  # the selected/focused row, button or option: a full-width neutral gray fill (no left bar)
+row_selected = "#deded9"  # the selected/focused row, button or option: a full-width neutral gray fill (no left bar)
 accent    = "#a84e16"
 multi     = "#6743ae"
 on_accent = "#ffffff"
@@ -334,7 +334,7 @@ style = ""
 "rail_collision.gold" = 58
 "rail_collision.violet" = 60
 "rail_collision.green" = 22
-"interactive.row_selected" = 253
+"interactive.row_selected" = 252
 "interactive.scrollbar" = 251
 "interactive.active" = 231
 "text.highlight" = 233
