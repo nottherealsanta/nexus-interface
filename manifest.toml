@@ -433,7 +433,7 @@ kind = "toggle"
 scope = "client"
 clients = "both"
 default = true
-note = "When you send a message from the bottom of the timeline, scroll it to the top with room below for the reply. On by default."
+note = "Sending from the bottom scrolls your message to the top with room for the reply. On by default."
 
 [[settings.section.row]]
 id = "appearance.turn_rail"
@@ -495,7 +495,7 @@ note = "Each provider's connection state, with the ways to connect."
 id = "agents"
 label = "Agents"
 page = true
-note = "The default agent and effort for new sessions, and the models and fallbacks for subagents."
+note = "The default agent and effort for new sessions, and the models, fallbacks and definitions for each agent."
 
 [[settings.section.row]]
 id = "agents.default_root"
@@ -517,11 +517,12 @@ note = "Higher is slower and costs more; Automatic uses the model's own setting.
 [[settings.section]]
 id = "tools"
 label = "Tools"
-note = "Which tools new sessions get, whether they ask first, and web search."
+note = "Tools, permissions, web search and the phone app."
 
 [[settings.section.row]]
 id = "tools.default_permission"
 label = "Default permission"
+group = "Permissions"
 kind = "choice"
 scope = "core"
 clients = "both"
@@ -531,6 +532,7 @@ note = "New sessions run bash and web tools without asking; read-only and file t
 [[settings.section.row]]
 id = "tools.defaults"
 label = "Tools available to new sessions"
+group = "Permissions"
 kind = "list"
 scope = "core"
 clients = "both"
@@ -540,6 +542,7 @@ note = "Choose which tools new sessions can use; existing sessions keep theirs."
 [[settings.section.row]]
 id = "tools.search_status"
 label = "Web search service"
+group = "Web search"
 kind = "info"
 scope = "core"
 clients = "both"
@@ -548,6 +551,7 @@ note = "Local web search service status. Needs Apple container or Docker on Core
 [[settings.section.row]]
 id = "tools.search_start"
 label = "Start web search"
+group = "Web search"
 kind = "action"
 scope = "core"
 clients = "both"
@@ -557,6 +561,7 @@ note = "Starts local web search. The first start downloads its image, which can 
 [[settings.section.row]]
 id = "tools.pwa_status"
 label = "Phone app status"
+group = "Phone app"
 kind = "info"
 scope = "core"
 clients = "both"
@@ -565,6 +570,7 @@ note = "Shows whether Core is serving the phone app, and the address to open in 
 [[settings.section.row]]
 id = "tools.pwa"
 label = "Phone app (PWA)"
+group = "Phone app"
 kind = "toggle"
 scope = "core"
 clients = "both"
@@ -593,6 +599,7 @@ note = "How the agent's browser tools open and drive a browser."
 [[settings.section.row]]
 id = "browser.chromium"
 label = "Nexus Chromium"
+group = "Nexus browser"
 kind = "info"
 scope = "core"
 clients = "both"
@@ -601,6 +608,7 @@ note = "Nexus's own Chromium (about 200 MB) for the browser tools on Core's mach
 [[settings.section.row]]
 id = "browser.download"
 label = "Download Nexus Chromium"
+group = "Nexus browser"
 kind = "action"
 scope = "core"
 clients = "both"
@@ -608,16 +616,29 @@ command = "browser.download"
 note = "Downloads Nexus Chromium (about 200 MB) with live progress; retry here if it is broken."
 
 [[settings.section.row]]
-id = "browser.status"
-label = "Browser tools"
-kind = "info"
+id = "browser.show_window"
+label = "Show browser window"
+group = "Nexus browser"
+kind = "toggle"
 scope = "core"
 clients = "both"
-note = "Browser tool status and browser used; needs uvx and Nexus Chromium or installed Chrome/Chromium/Edge."
+default = false
+note = "Restores the Nexus browser window at launch; off, it starts minimized or hidden."
+
+[[settings.section.row]]
+id = "browser.clear"
+label = "Clear browser data"
+group = "Nexus browser"
+kind = "action"
+scope = "core"
+clients = "both"
+command = "browser.clear"
+note = "Clears the Nexus browser's sign-ins, cookies and history after you confirm; not during a browser call."
 
 [[settings.section.row]]
 id = "browser.open_links"
 label = "Open links in"
+group = "Nexus browser"
 kind = "choice"
 scope = "core"
 clients = "both"
@@ -626,8 +647,18 @@ default = "Nexus browser"
 note = "Choose where timeline links open; Nexus browser is the default."
 
 [[settings.section.row]]
+id = "browser.status"
+label = "Browser tools"
+group = "Agent browsing"
+kind = "info"
+scope = "core"
+clients = "both"
+note = "Browser tool status and engine. Needs uvx and Nexus Chromium or an installed Chrome, Chromium or Edge."
+
+[[settings.section.row]]
 id = "browser.engine"
 label = "Browser engine"
+group = "Agent browsing"
 kind = "choice"
 scope = "core"
 clients = "both"
@@ -638,6 +669,7 @@ note = "Which browser engine the agent uses. An explicitly chosen missing engine
 [[settings.section.row]]
 id = "browser.always_allow_user"
 label = "Always allow your browser"
+group = "Agent browsing"
 kind = "toggle"
 scope = "core"
 clients = "both"
@@ -647,6 +679,7 @@ note = "Lets agents use your browser without asking. Off, they must ask with a r
 [[settings.section.row]]
 id = "browser.user_browser"
 label = "Your browser"
+group = "Your browser"
 kind = "choice"
 scope = "core"
 clients = "both"
@@ -657,6 +690,7 @@ note = "Choose a detected browser, or Custom to enter an executable and user-dat
 [[settings.section.row]]
 id = "browser.user_browser_path"
 label = "Custom browser executable"
+group = "Your browser"
 kind = "text"
 scope = "core"
 clients = "both"
@@ -666,29 +700,12 @@ note = "Absolute path to the Chromium-based executable."
 [[settings.section.row]]
 id = "browser.user_browser_profile"
 label = "Custom browser user-data directory"
+group = "Your browser"
 kind = "text"
 scope = "core"
 clients = "both"
 default = ""
 note = "The running browser's user-data directory, containing DevToolsActivePort."
-
-[[settings.section.row]]
-id = "browser.show_window"
-label = "Show browser window"
-kind = "toggle"
-scope = "core"
-clients = "both"
-default = false
-note = "Restores the Nexus browser window at launch; off, it starts minimized or hidden."
-
-[[settings.section.row]]
-id = "browser.clear"
-label = "Clear browser data"
-kind = "action"
-scope = "core"
-clients = "both"
-command = "browser.clear"
-note = "Deletes the Nexus browser's sign-ins, cookies and history after confirmation; unavailable during a browser call."
 
 [[settings.section]]
 id = "mcp"
@@ -722,6 +739,7 @@ note = "Usage tracking, automatic handoff and session titles."
 [[settings.section.row]]
 id = "context.usage_refresh_minutes"
 label = "Refresh interval (minutes)"
+group = "Usage"
 kind = "number"
 scope = "core"
 clients = "both"
@@ -731,6 +749,7 @@ note = "How often provider usage is checked, in minutes (1–1440). Changes appl
 [[settings.section.row]]
 id = "context.handoff_percent"
 label = "Automatic handoff threshold (%)"
+group = "Handoff and titles"
 kind = "number"
 scope = "core"
 clients = "both"
@@ -740,6 +759,7 @@ note = "How full context gets before handing off to a new session; 0 turns it of
 [[settings.section.row]]
 id = "context.title_models"
 label = "Title models"
+group = "Handoff and titles"
 kind = "text"
 scope = "core"
 clients = "both"
@@ -753,6 +773,7 @@ note = "The local speech-to-text and text-to-speech models, and the key you hold
 [[settings.section.row]]
 id = "dictation.stt_model"
 label = "Speech-to-text model"
+group = "Dictation"
 kind = "info"
 scope = "core"
 clients = "both"
@@ -761,6 +782,7 @@ note = "Whether the speech-to-text model is downloaded, with its name, size and 
 [[settings.section.row]]
 id = "dictation.stt_download"
 label = "Download speech-to-text model"
+group = "Dictation"
 kind = "action"
 scope = "core"
 clients = "both"
@@ -770,6 +792,7 @@ note = "Downloads the speech-to-text model for dictation; stored on Core's machi
 [[settings.section.row]]
 id = "dictation.stt_remove"
 label = "Remove speech-to-text model"
+group = "Dictation"
 kind = "action"
 scope = "core"
 clients = "both"
@@ -777,16 +800,48 @@ command = "voice.remove_stt"
 note = "Deletes the speech-to-text model to free disk space; dictation stops until you re-download it."
 
 [[settings.section.row]]
+id = "dictation.option_key"
+label = "Option key dictation"
+group = "Dictation"
+kind = "toggle"
+scope = "client"
+clients = "both"
+default = true
+note = "Double-tap or hold Option to dictate; the TUI loses dead keys and Option-composed characters."
+
+[[settings.section.row]]
 id = "dictation.tts_model"
 label = "Text-to-speech model"
+group = "Spoken replies"
 kind = "info"
 scope = "core"
 clients = "both"
 note = "Whether the text-to-speech model is downloaded, with its name, size and location."
 
 [[settings.section.row]]
+id = "dictation.tts_download"
+label = "Download text-to-speech model"
+group = "Spoken replies"
+kind = "action"
+scope = "core"
+clients = "both"
+command = "voice.download_tts"
+note = "Downloads the text-to-speech model for spoken replies; stored on Core's machine and can be large."
+
+[[settings.section.row]]
+id = "dictation.tts_remove"
+label = "Remove text-to-speech model"
+group = "Spoken replies"
+kind = "action"
+scope = "core"
+clients = "both"
+command = "voice.remove_tts"
+note = "Deletes the text-to-speech model; spoken replies stop until you re-download it."
+
+[[settings.section.row]]
 id = "dictation.tts_voice"
 label = "Assistant voice"
+group = "Spoken replies"
 kind = "choice"
 scope = "core"
 clients = "both"
@@ -797,53 +852,29 @@ note = "Voice used for spoken replies and the voice test."
 [[settings.section.row]]
 id = "dictation.tts_test"
 label = "Test the assistant voice"
+group = "Spoken replies"
 kind = "action"
 scope = "core"
 clients = "both"
 command = "voice.test_tts"
 note = "Plays a short preview using the selected assistant voice."
 
-[[settings.section.row]]
-id = "dictation.tts_download"
-label = "Download text-to-speech model"
-kind = "action"
-scope = "core"
-clients = "both"
-command = "voice.download_tts"
-note = "Downloads the text-to-speech model for spoken replies; stored on Core's machine and can be large."
-
-[[settings.section.row]]
-id = "dictation.tts_remove"
-label = "Remove text-to-speech model"
-kind = "action"
-scope = "core"
-clients = "both"
-command = "voice.remove_tts"
-note = "Deletes the text-to-speech model; spoken replies stop until you re-download it."
-
-[[settings.section.row]]
-id = "dictation.option_key"
-label = "Option key dictation"
-kind = "toggle"
-scope = "client"
-clients = "both"
-default = true
-note = "Double-tap or hold Option to dictate; the TUI loses dead keys and Option-composed characters."
-
 # Wake word (plan 83): desktop only. The phone omits these rows because they
 # are not listed in [settings.mobile].
 [[settings.section.row]]
 id = "dictation.wake"
 label = "Listen for wake word"
+group = "Wake word"
 kind = "toggle"
 scope = "client"
 clients = "both"
 default = false
-note = "Start the Manager voice call when you say “Nexus” or “Hey Nexus”. Desktop only; audio stays on this Mac."
+note = "Start a Manager voice call when you say “Nexus” or “Hey Nexus”. Desktop only; audio stays here."
 
 [[settings.section.row]]
 id = "dictation.wake_nexus"
 label = "Wake on “Nexus”"
+group = "Wake word"
 kind = "toggle"
 scope = "client"
 clients = "both"
@@ -852,6 +883,7 @@ default = true
 [[settings.section.row]]
 id = "dictation.wake_hey_nexus"
 label = "Wake on “Hey Nexus”"
+group = "Wake word"
 kind = "toggle"
 scope = "client"
 clients = "both"
@@ -860,6 +892,7 @@ default = true
 [[settings.section.row]]
 id = "dictation.wake_sensitivity"
 label = "Wake sensitivity"
+group = "Wake word"
 kind = "choice"
 scope = "client"
 clients = "both"
@@ -870,6 +903,7 @@ note = "Higher hears you more easily but wakes by mistake more often."
 [[settings.section.row]]
 id = "dictation.wake_acknowledgements"
 label = "Wake reply phrases"
+group = "Wake word"
 kind = "text"
 scope = "core"
 clients = "both"
@@ -883,6 +917,7 @@ note = "The voice assistant that watches your sessions: how it talks and when it
 [[settings.section.row]]
 id = "manager.enabled"
 label = "Manager on"
+group = "Manager"
 kind = "toggle"
 scope = "core"
 clients = "both"
@@ -890,45 +925,19 @@ default = false
 note = "Lets the Manager watch sessions, reply, and start, steer or stop them."
 
 [[settings.section.row]]
-id = "manager.mode"
-label = "Mode"
-kind = "choice"
-scope = "core"
-clients = "both"
-default = "duplex"
-options = ["duplex", "live", "cascade"]
-note = "duplex: self-hosted Nexus Full Duplex. live: GPT-Live over ChatGPT. cascade: local Cascade (Loyal on hamming), same client audio as duplex."
-
-[[settings.section.row]]
-id = "manager.duplex_url"
-label = "Nexus Full Duplex URL"
-kind = "text"
-scope = "core"
-clients = "both"
-default = "ws://127.0.0.1:8765/voice"
-note = "WebSocket endpoint as seen by Nexus Core. You can host it on this machine or elsewhere."
-
-[[settings.section.row]]
-id = "manager.live_warm"
-label = "Keep Codex voice warm"
-kind = "toggle"
-scope = "core"
-clients = "both"
-default = false
-note = "Prepare the GPT-Live (Codex voice) connection ahead of calls."
-
-[[settings.section.row]]
 id = "manager.model"
 label = "Model"
+group = "Manager"
 kind = "text"
 scope = "core"
 clients = "both"
 default = "copilot/gpt-6-luna"
-note = "The Manager's model, written provider/model. There is no fallback; failures are shown and spoken."
+note = "Manager model written as provider/model. No fallback: failures are shown and spoken."
 
 [[settings.section.row]]
 id = "manager.effort"
 label = "Reasoning effort"
+group = "Manager"
 kind = "choice"
 scope = "core"
 clients = "both"
@@ -937,12 +946,35 @@ options = ["low", "medium", "high", "xhigh"]
 note = "Reasoning effort used for Manager turns."
 
 [[settings.section.row]]
-id = "manager.privacy"
-label = "Where your words and sessions go"
-kind = "info"
+id = "manager.mode"
+label = "Mode"
+group = "Voice connection"
+kind = "choice"
 scope = "core"
 clients = "both"
-note = "Speech stays local; session text goes to GitHub Copilot by default, masked but not guaranteed."
+default = "duplex"
+options = ["duplex", "live", "cascade"]
+note = "Duplex uses your own Full Duplex server, Live uses GPT-Live over ChatGPT, Cascade runs locally."
+
+[[settings.section.row]]
+id = "manager.duplex_url"
+label = "Nexus Full Duplex URL"
+group = "Voice connection"
+kind = "text"
+scope = "core"
+clients = "both"
+default = "ws://127.0.0.1:8765/voice"
+note = "The Full Duplex voice address Nexus Core connects to; it can run here or elsewhere."
+
+[[settings.section.row]]
+id = "manager.live_warm"
+label = "Keep Codex voice warm"
+group = "Voice connection"
+kind = "toggle"
+scope = "core"
+clients = "both"
+default = false
+note = "Prepare the GPT-Live (Codex voice) connection ahead of calls."
 
 [[settings.section.row]]
 id = "manager.memory"
@@ -961,6 +993,15 @@ kind = "action"
 scope = "core"
 clients = "both"
 note = "The voice assistant's personality and tone. Applies from the next voice call."
+
+[[settings.section.row]]
+id = "manager.privacy"
+label = "Where your words and sessions go"
+group = "Privacy"
+kind = "info"
+scope = "core"
+clients = "both"
+note = "Your speech stays local; session text goes to GitHub Copilot by default, masked but not guaranteed."
 
 [[settings.section]]
 id = "keybindings"
@@ -997,7 +1038,7 @@ scope = "client"
 clients = "tui"
 default = "waiting"
 options = ["off", "waiting", "all"]
-note = "Out of view only. Waiting covers approvals and questions; all adds finished turns and errors."
+note = "Only when the TUI is out of view. Waiting covers approvals and questions; All adds finished turns and errors."
 
 [[settings.section]]
 id = "about"
@@ -1007,6 +1048,7 @@ note = "Version and daemon details, plus the inspector and the first-run tour."
 [[settings.section.row]]
 id = "about.versions"
 label = "Client, Core and API versions"
+group = "Versions and daemon"
 kind = "info"
 scope = "client"
 clients = "both"
@@ -1015,6 +1057,7 @@ note = "App, Core and API versions. Include them in bug reports."
 [[settings.section.row]]
 id = "about.daemon"
 label = "Daemon pid and home directory"
+group = "Versions and daemon"
 kind = "info"
 scope = "core"
 clients = "both"
@@ -1023,6 +1066,7 @@ note = "The running Core daemon's process id and state folder."
 [[settings.section.row]]
 id = "about.inspector"
 label = "Open inspector"
+group = "Inspector and tour"
 kind = "action"
 scope = "client"
 clients = "both"
@@ -1032,6 +1076,7 @@ note = "Opens the inspector, a debugging page showing the raw requests and event
 [[settings.section.row]]
 id = "about.onboarding"
 label = "Replay onboarding"
+group = "Inspector and tour"
 kind = "action"
 scope = "client"
 clients = "both"
