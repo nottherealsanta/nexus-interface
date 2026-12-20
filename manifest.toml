@@ -358,6 +358,7 @@ note = "How Nexus looks, and which sessions and details it shows."
 [[settings.section.row]]
 id = "appearance.theme"
 label = "Theme"
+group = "Display"
 kind = "choice"
 scope = "client"
 clients = "both"
@@ -387,6 +388,7 @@ note = "Animated spinners and the working shimmer. Off keeps the screen still."
 [[settings.section.row]]
 id = "appearance.sidebar"
 label = "Sidebar"
+group = "Workspace and timeline"
 kind = "choice"
 scope = "client"
 clients = "both"
@@ -445,6 +447,7 @@ note = "Opens a right-hand sidebar with details of the current session."
 [[settings.section.row]]
 id = "appearance.session_scope"
 label = "Sessions shown"
+group = "Sessions"
 kind = "choice"
 scope = "client"
 clients = "both"
@@ -771,6 +774,25 @@ kind = "info"
 scope = "core"
 clients = "both"
 note = "Whether the text-to-speech model is downloaded, with its name, size and location."
+
+[[settings.section.row]]
+id = "dictation.tts_voice"
+label = "Assistant voice"
+kind = "choice"
+scope = "core"
+clients = "both"
+default = "default"
+options = ["default", "Zoey", "Juniper", "Everly", "Harper", "Hadley", "Delia", "Easton", "Micah", "Trevor", "Russell", "Preston", "Miles", "Maeve", "Freya", "Pippa", "Elodie-Rose", "Imogen", "Lottie", "Bryony", "Alfie", "Hugh", "Edwin", "Spencer", "Toby", "Teddy"]
+note = "Voice used for spoken replies and the voice test."
+
+[[settings.section.row]]
+id = "dictation.tts_test"
+label = "Test the assistant voice"
+kind = "action"
+scope = "core"
+clients = "both"
+command = "voice.test_tts"
+note = "Plays a short preview using the selected assistant voice."
 
 [[settings.section.row]]
 id = "dictation.tts_download"
@@ -1294,7 +1316,6 @@ lines = [
 "recorder.action.recover" = "Recover unsaved audio"
 "recorder.action.recent" = "Recent recordings"
 "recorder.action.delete" = "Delete…"
-"recorder.recent.title" = "Recent recordings"
 "recorder.recent.empty" = "No recordings yet."
 "recorder.recent.row" = "{date} · {t} · {status}"
 "recorder.recent.limit" = "Showing the 50 most recent."
@@ -3146,6 +3167,14 @@ when = ["always"]
 unavailable_reason = "Voice models are managed by Core."
 placement = ["palette"]
 note = "Asks for consent (repo and size), then POST /api/voice/tts/download."
+
+[[command]]
+id = "voice.test_tts"
+title = "Test the assistant voice"
+category = "tools"
+when = ["always"]
+placement = ["palette"]
+note = "Plays a short preview using the selected assistant voice."
 
 [[command]]
 id = "voice.remove_tts"
