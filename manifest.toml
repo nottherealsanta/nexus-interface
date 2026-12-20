@@ -944,6 +944,24 @@ scope = "core"
 clients = "both"
 note = "Speech stays local; session text goes to GitHub Copilot by default, masked but not guaranteed."
 
+[[settings.section.row]]
+id = "manager.memory"
+label = "Memory"
+group = "Memory and personality"
+kind = "action"
+scope = "core"
+clients = "both"
+note = "What the Manager remembers between episodes. Read at the start of each episode."
+
+[[settings.section.row]]
+id = "manager.soul"
+label = "Soul"
+group = "Memory and personality"
+kind = "action"
+scope = "core"
+clients = "both"
+note = "The voice assistant's personality and tone. Applies from the next voice call."
+
 [[settings.section]]
 id = "keybindings"
 label = "Keybindings"
