@@ -1,0 +1,87 @@
+{
+  "_comment": "The four /btw modal states (running with tools, finished short answer, finished long answer, error) shared by the Rune and TUI tests and snapshots.",
+  "question": "Which port does the Nexus daemon listen on, and is anything else already bound to it on this machine right now?",
+  "inherited": 12,
+  "inherited_context": "{\"model\":\"copilot/gpt-6-luna\",\"messages\":[{\"role\":\"system\",\"content\":\"You are Nexus, a coding agent working in /Users/santa/repos/nexus. Follow the project instructions.\"},{\"role\":\"user\",\"content\":\"Add the /btw side-question modal to both clients.\"},{\"role\":\"assistant\",\"content\":\"I inspected the daemon discovery code and found that clients read the port from daemon.json.\"},{\"role\":\"tool\",\"content\":\"{\\\"url\\\":\\\"http://127.0.0.1:4747\\\",\\\"token\\\":\\\"...\\\"}\"}]}",
+  "states": {
+    "running": {
+      "label": "Running with tools",
+      "state": {
+        "head": 4,
+        "inherited": 12,
+        "calls": 2,
+        "running": true,
+        "error": null,
+        "partial": {"request_id": "req_btw", "seq": 1, "parts": [{"type": "text", "text": "Checking the daemon config and the listening sockets now…"}]},
+        "messages": [
+          {"id": "btw_marker", "seq": 1, "role": "user", "parts": [{"type": "text", "text": "[Nexus side question] Read-only. Keep the reply short. Question: Which port does the Nexus daemon listen on?"}]},
+          {"id": "btw_tools", "seq": 2, "role": "assistant", "parts": [{"type": "tool_call", "id": "read1", "name": "read", "arguments": "{\"path\":\"nexus-tui/src/discovery.rs\"}"}]}
+        ],
+        "events": [
+          {"type": "tool_end", "data": {"call": {"id": "read1", "name": "read", "arguments": "{\"path\":\"nexus-tui/src/discovery.rs\"}"}, "result": {"is_error": false}}},
+          {"type": "tool_start", "data": {"call": {"id": "bash1", "name": "bash", "arguments": "{\"command\":\"lsof -nP -iTCP:4747 -sTCP:LISTEN\"}"}}}
+        ]
+      }
+    },
+    "short": {
+      "label": "Finished short answer",
+      "state": {
+        "head": 7,
+        "inherited": 12,
+        "calls": 1,
+        "running": false,
+        "error": null,
+        "partial": null,
+        "messages": [
+          {"id": "btw_marker", "seq": 1, "role": "user", "parts": [{"type": "text", "text": "[Nexus side question] Read-only. Keep the reply short. Question: Which port does the Nexus daemon listen on, and is anything else already bound to it on this machine right now?"}]},
+          {"id": "btw_tools", "seq": 2, "role": "assistant", "parts": [{"type": "tool_call", "id": "read1", "name": "read", "arguments": "{\"path\":\"~/.nexus/daemon.json\"}"}]},
+          {"id": "btw_result", "seq": 3, "role": "tool", "parts": [{"type": "tool_result", "call_id": "read1", "name": "read", "output": "{\"url\":\"http://127.0.0.1:4747\",\"pid\":4242}", "is_error": false}]},
+          {"id": "btw_answer", "seq": 4, "role": "assistant", "parts": [{"type": "text", "text": "It listens on port **4747** (`~/.nexus/daemon.json`). Nothing else is bound to 4747 right now."}]}
+        ],
+        "events": [
+          {"type": "tool_end", "data": {"call": {"id": "read1", "name": "read", "arguments": "{\"path\":\"~/.nexus/daemon.json\"}"}, "result": {"is_error": false}}}
+        ]
+      }
+    },
+    "long": {
+      "label": "Finished long answer",
+      "state": {
+        "head": 10,
+        "inherited": 12,
+        "calls": 4,
+        "running": false,
+        "error": null,
+        "partial": null,
+        "messages": [
+          {"id": "btw_marker", "seq": 1, "role": "user", "parts": [{"type": "text", "text": "[Nexus side question] Read-only. Keep the reply short. Question: Which port does the Nexus daemon listen on, and is anything else already bound to it on this machine right now?"}]},
+          {"id": "btw_tools", "seq": 2, "role": "assistant", "parts": [{"type": "tool_call", "id": "read1", "name": "read", "arguments": "{\"path\":\"~/.nexus/daemon.json\"}"}, {"type": "tool_call", "id": "grep1", "name": "grep", "arguments": "{\"pattern\":\"NEXUS_PORT\",\"path\":\"nexus-core\"}"}]},
+          {"id": "btw_result", "seq": 3, "role": "tool", "parts": [{"type": "tool_result", "call_id": "read1", "name": "read", "output": "{\"url\":\"http://127.0.0.1:4747\",\"pid\":4242}", "is_error": false}, {"type": "tool_result", "call_id": "grep1", "name": "grep", "output": "scripts/nexus: NEXUS_PORT=4747", "is_error": false}]},
+          {"id": "btw_tools2", "seq": 4, "role": "assistant", "parts": [{"type": "tool_call", "id": "bash1", "name": "bash", "arguments": "{\"command\":\"lsof -nP -iTCP:4747 -sTCP:LISTEN\"}"}, {"type": "tool_call", "id": "code1", "name": "code", "arguments": "{\"code\":\"import socket; s=socket.socket(); s.bind(('127.0.0.1', 4747))\"}"}]},
+          {"id": "btw_result2", "seq": 5, "role": "tool", "parts": [{"type": "tool_result", "call_id": "bash1", "name": "bash", "output": "COMMAND PID USER FD TYPE DEVICE SIZE/OFF NODE NAME\\nuv 4242 santa 12u IPv4 0x9a 0t0 TCP 127.0.0.1:4747 (LISTEN)", "is_error": false}, {"type": "tool_result", "call_id": "code1", "name": "code", "output": "done", "is_error": false}]},
+          {"id": "btw_answer", "seq": 6, "role": "assistant", "parts": [{"type": "text", "text": "The daemon listens on **127.0.0.1:4747**, not on all interfaces.\n\nThe port comes from the default in `nexus-tui/src/discovery.rs` and can be overridden with `NEXUS_PORT`. In your current setup `~/.nexus/daemon.json` records:\n\n```json\n{\"url\": \"http://127.0.0.1:4747\", \"pid\": 4242}\n```\n\nOnly that Core process is bound to the port:\n\n- `uv` (PID 4242) is listening on `127.0.0.1:4747`.\n- A fresh socket bind to the same address fails with `EADDRINUSE`, as expected.\n- No other listener was found on the loopback interface or on `0.0.0.0`.\n\nIf you start a second Core for testing, give it a separate `NEXUS10_HOME` and a different `NEXUS_PORT` (for example `47932`) so the two daemons do not collide."}]}
+        ],
+        "events": [
+          {"type": "tool_end", "data": {"call": {"id": "read1", "name": "read", "arguments": "{\"path\":\"~/.nexus/daemon.json\"}"}, "result": {"is_error": false}}},
+          {"type": "tool_end", "data": {"call": {"id": "grep1", "name": "grep", "arguments": "{\"pattern\":\"NEXUS_PORT\",\"path\":\"nexus-core\"}"}, "result": {"is_error": false}}},
+          {"type": "tool_end", "data": {"call": {"id": "bash1", "name": "bash", "arguments": "{\"command\":\"lsof -nP -iTCP:4747 -sTCP:LISTEN\"}"}, "result": {"is_error": false}}},
+          {"type": "code.call", "data": {"parent_call_id": "code1", "cell": "1", "index": 0, "tool": "bash", "error": null}}
+        ]
+      }
+    },
+    "error": {
+      "label": "Error",
+      "state": {
+        "head": 3,
+        "inherited": 12,
+        "calls": 0,
+        "running": false,
+        "error": "provider returned HTTP 503 (upstream unavailable)",
+        "partial": null,
+        "messages": [
+          {"id": "btw_marker", "seq": 1, "role": "user", "parts": [{"type": "text", "text": "[Nexus side question] Read-only. Keep the reply short. Question: Which port does the Nexus daemon listen on, and is anything else already bound to it on this machine right now?"}]}
+        ],
+        "events": []
+      }
+    }
+  }
+}

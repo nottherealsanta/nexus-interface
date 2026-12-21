@@ -2404,7 +2404,7 @@ slash = "btw"
 when = ["has_session"]
 unavailable_reason = "Open a session first."
 placement = ["palette", "composer"]
-note = "`/btw question`: a hidden read-only fork of the settled context, even while busy. At most 10 tool calls, no fork, subagents or messaging. A live modal shows tools and the streamed answer; closing cancels it. Nothing enters the parent's context."
+note = "`/btw question`: a hidden read-only fork of the settled context, even while busy. At most 10 tool calls, no fork, subagents or messaging. The live modal shows the full question, a status chip with elapsed time and calls, the streamed Markdown answer with Copy answer (`y`), and compact tool rows folded once finished (`t` expands them). `i` expands the inherited context and `c` the side transcript; closing or Esc cancels a running side question. Nothing enters the parent's context."
 
 [[command]]
 id = "session.jump_latest"
