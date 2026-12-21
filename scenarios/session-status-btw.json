@@ -18,5 +18,5 @@
     {"id":16,"type":"message.added","data":{"id":"btw_answer","seq":4,"role":"assistant","parts":[{"type":"text","text":"It is **4747**."}]}},
     {"id":17,"type":"session.status","data":{"status":"idle"}}
   ],
-  "btw_expect": ["1/10 tool calls", "Finished", "4747", "Not added to the session's context."]
+  "btw_expect": ["1/10 calls", "Finished", "4747", "Not added to the session's context"]
 }
