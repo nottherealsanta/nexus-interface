@@ -3020,6 +3020,41 @@ unavailable_reason = "No file is open."
 placement = ["panel", "palette"]
 
 [[command]]
+id = "file.open_local"
+title = "Open File…"
+category = "files"
+keys = { nsh = "cmd+o" }
+key_context = "global"
+when = ["always"]
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: opens a local file from the machine running the client. Native macOS only; the client gates it at runtime."
+
+[[command]]
+id = "editor.goto_line"
+title = "Go to Line…"
+category = "editor"
+keys = { nsh = "ctrl+g" }
+key_context = "editor"
+when = ["panel.file"]
+unavailable_reason = "No file is open."
+placement = ["panel", "palette"]
+clients = "nsh"
+note = "Rune only: moves the editor cursor to a line number."
+
+[[command]]
+id = "editor.replace"
+title = "Replace in File"
+category = "editor"
+keys = { nsh = "cmd+alt+f" }
+key_context = "editor"
+when = ["panel.file"]
+unavailable_reason = "No file is open."
+placement = ["panel", "palette"]
+clients = "nsh"
+note = "Rune only: opens replace in the current file."
+
+[[command]]
 id = "editor.preview"
 title = "Toggle Markdown preview"
 category = "editor"
