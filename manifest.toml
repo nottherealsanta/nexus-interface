@@ -87,6 +87,7 @@ contexts = [
   "global", "composer", "composer_busy", "timeline", "turn", "tool", "card",
   "waiting", "sidebar", "sidebar.sessions", "sidebar.files",
   "sidebar.projects", "sidebar.git", "editor", "drawer", "dialog",
+  "diff",
   "manager.listening", "manager.card",
   "inspector", "terminal", "recorder_detail", "escape_chain",
 ]
@@ -3197,6 +3198,40 @@ key_context = "sidebar.git"
 when = ["focus.git_file"]
 unavailable_reason = "Focus a changed file first."
 placement = ["sidebar"]
+
+[[command]]
+id = "diff.next_change"
+title = "Next change"
+category = "git"
+keys = { nsh = "f7" }
+key_context = "diff"
+when = ["panel.diff"]
+unavailable_reason = "Open a diff first."
+placement = ["palette", "header"]
+clients = "nsh"
+note = "Rune only: next change in the active diff tab; the TUI keeps F7 for @path insertion."
+
+[[command]]
+id = "diff.prev_change"
+title = "Previous change"
+category = "git"
+keys = { nsh = "shift+f7" }
+key_context = "diff"
+when = ["panel.diff"]
+unavailable_reason = "Open a diff first."
+placement = ["palette", "header"]
+clients = "nsh"
+note = "Rune only: previous change in the active diff tab."
+
+[[command]]
+id = "diff.toggle_style"
+title = "Toggle side-by-side diff"
+category = "git"
+when = ["panel.diff"]
+unavailable_reason = "Open a diff first."
+placement = ["palette", "header"]
+clients = "nsh"
+note = "Rune only: switches the active diff between side-by-side and inline; the choice is remembered on this client."
 
 [[command]]
 id = "composer.attach"
