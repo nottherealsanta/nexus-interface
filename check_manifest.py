@@ -21,7 +21,7 @@ from pathlib import Path
 CLIENT_DIRS = ("nexus-tui/src", "nexus-nsh/src", "nexus-rune/src")
 
 SECTION_ORDER = [
-    "appearance", "providers", "agents", "tools", "workers", "browser", "mcp",
+    "appearance", "editor", "providers", "agents", "tools", "workers", "browser", "mcp",
     "context", "dictation", "manager", "keybindings", "notifications", "about",
 ]
 TABS = ["sessions", "files", "git"]

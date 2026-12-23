@@ -314,7 +314,7 @@ search_key = "/"
 
 [[settings.rail]]
 label = "App"
-sections = ["appearance", "keybindings", "notifications"]
+sections = ["appearance", "editor", "keybindings", "notifications"]
 
 [[settings.rail]]
 label = "Agents & models"
@@ -480,6 +480,21 @@ clients = "both"
 default = false
 command = "sessions.automation_filter"
 note = "Keeps finished automation runs in the session list; working and waiting runs always show."
+
+[[settings.section]]
+id = "editor"
+label = "Editor"
+note = "How files open and save in the Rune editor."
+
+[[settings.section.row]]
+id = "editor.auto_save"
+label = "Auto-save"
+kind = "choice"
+scope = "client"
+clients = "nsh"
+default = "off"
+options = ["off", "after delay", "on focus change"]
+note = "Rune only, off by default. After delay saves 1 second after the last edit; on focus change saves when you switch tab or group or leave the window. Files without a path are never auto-saved, and a stale-save conflict stops auto-save for that file until resolved."
 
 [[settings.section]]
 id = "providers"
@@ -1865,6 +1880,62 @@ unavailable_reason = "There is no group below."
 placement = ["palette"]
 
 [[command]]
+id = "layout.tab_close_others"
+title = "Close other tabs"
+category = "navigation"
+when = ["layout.tab_active"]
+unavailable_reason = "Open a tab first."
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: closes every tab in the focused group except the active one (also the tab context menu). Dirty files ask once for the whole batch with a list of them; nothing is closed until confirmed."
+
+[[command]]
+id = "layout.tab_close_right"
+title = "Close tabs to the right"
+category = "navigation"
+when = ["layout.tab_active"]
+unavailable_reason = "Open a tab first."
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: closes every tab to the right of the active tab in the focused group (also the tab context menu), with the same batch dirty guard as Close other tabs."
+
+[[command]]
+id = "layout.tab_reopen"
+title = "Reopen closed tab"
+category = "navigation"
+keys = { nsh = "cmd+shift+t" }
+key_context = "global"
+when = ["layout.tab_active"]
+unavailable_reason = "Open a tab first."
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: restores the most recently closed file, diff or session tab at its old group and position (pinned). Repeated presses walk back through the last 20."
+
+[[command]]
+id = "layout.tab_mru_next"
+title = "Switch to next recent tab"
+category = "navigation"
+keys = { nsh = "ctrl+tab" }
+key_context = "global"
+when = ["layout.tab_active"]
+unavailable_reason = "Open a tab first."
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: switches the focused group to its next most-recently-used tab. Repeated presses walk the same frozen MRU order until the walk settles."
+
+[[command]]
+id = "layout.tab_mru_prev"
+title = "Switch to previous recent tab"
+category = "navigation"
+keys = { nsh = "ctrl+shift+tab" }
+key_context = "global"
+when = ["layout.tab_active"]
+unavailable_reason = "Open a tab first."
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: the reverse of Switch to next recent tab."
+
+[[command]]
 id = "layout.tab_close"
 title = "Close tab"
 category = "navigation"
@@ -2997,6 +3068,17 @@ key_context = "sidebar.projects"
 when = ["focus.project"]
 unavailable_reason = "Focus a project first."
 placement = ["sidebar"]
+
+[[command]]
+id = "editor.save_all"
+title = "Save all files"
+category = "editor"
+keys = { nsh = "cmd+alt+s" }
+key_context = "global"
+when = ["always"]
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: saves every file tab with unsaved changes, each through the revisioned save. A file that changed on disk is refused through the stale-save conflict and stays unsaved."
 
 [[command]]
 id = "editor.save"
