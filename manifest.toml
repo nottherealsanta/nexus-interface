@@ -2086,11 +2086,11 @@ id = "session.search"
 title = "Search sessions"
 category = "session"
 slash = "search"
-keys = { tui = "ctrl+f", nsh = "cmd+shift+f" }
+keys = { tui = "ctrl+f" }
 key_context = "sidebar.sessions"
 when = ["always"]
 placement = ["palette", "sidebar"]
-note = "Opens the sessions switcher with search focused (the Sessions list on mobile). /search <text> prefills the query. Matches titles and user messages only (Core index)."
+note = "Opens the sessions switcher with search focused (the Sessions list on mobile). /search <text> prefills the query. Matches titles and user messages only (Core index). TUI: ctrl+f; Rune uses cmd+shift+f for Find in Files, so Rune reaches this from the palette, the Sessions search button (cmd+k) and /search."
 
 [[command]]
 id = "session.tab_close"
