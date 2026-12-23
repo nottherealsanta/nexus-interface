@@ -496,6 +496,43 @@ default = "off"
 options = ["off", "after delay", "on focus change"]
 note = "Save edited files automatically. A file that changed on disk is never overwritten."
 
+[[settings.section.row]]
+id = "editor.trim_trailing_whitespace"
+label = "Trim trailing whitespace on save"
+kind = "toggle"
+scope = "client"
+clients = "nsh"
+default = false
+note = "Strip trailing spaces and tabs from every line when saving a source file."
+
+[[settings.section.row]]
+id = "editor.final_newline"
+label = "Final newline on save"
+kind = "toggle"
+scope = "client"
+clients = "nsh"
+default = false
+note = "Ensure a saved source file ends with its line ending."
+
+[[settings.section.row]]
+id = "editor.indent_guides"
+label = "Indentation guides"
+kind = "toggle"
+scope = "client"
+clients = "nsh"
+default = true
+note = "Show subtle vertical guides at the leading whitespace's indentation stops."
+
+[[settings.section.row]]
+id = "editor.default_markdown_view"
+label = "Default Markdown view"
+kind = "choice"
+scope = "client"
+clients = "nsh"
+default = "rich"
+options = ["live", "rich"]
+note = "The view new Markdown files open in; Source stays available in each file."
+
 [[settings.section]]
 id = "providers"
 label = "Providers"
@@ -3299,7 +3336,7 @@ when = ["panel.file"]
 unavailable_reason = "No file is open."
 placement = ["palette"]
 clients = "nsh"
-note = "Rune only: trim trailing whitespace and final newline on save, both off by default."
+note = "Rune only: opens the editor gear strip; trim trailing whitespace, final newline, indentation guides and the default Markdown view are also in Settings › Editor and stay in sync."
 
 [[command]]
 id = "editor.preview"
