@@ -3615,6 +3615,86 @@ unavailable_reason = "Open a project or select a changed file first."
 placement = ["palette"]
 
 [[command]]
+id = "git.commit_amend"
+title = "Amend last commit"
+category = "git"
+when = ["has_project"]
+unavailable_reason = "Open a project first."
+placement = ["palette"]
+clients = "rune"
+note = "Rune only: amends the last commit with the message box (filled with the previous message when empty); warns when the amended commit is already on the upstream."
+
+[[command]]
+id = "git.stage_all"
+title = "Stage all changes"
+category = "git"
+when = ["has_project"]
+unavailable_reason = "Open a project first."
+placement = ["palette"]
+clients = "rune"
+note = "Rune only: stages every change, including deletions and untracked files."
+
+[[command]]
+id = "git.unstage_all"
+title = "Unstage all changes"
+category = "git"
+when = ["has_project"]
+unavailable_reason = "Open a project first."
+placement = ["palette"]
+clients = "rune"
+note = "Rune only: resets the index to HEAD without touching the working tree."
+
+[[command]]
+id = "git.sync"
+title = "Sync with upstream"
+category = "git"
+when = ["has_project"]
+unavailable_reason = "Open a project first."
+placement = ["palette"]
+clients = "rune"
+note = "Rune only: pulls fast-forward, then pushes; confirms working sessions and sets a single-remote upstream."
+
+[[command]]
+id = "git.stash"
+title = "Stash changes"
+category = "git"
+when = ["has_project"]
+unavailable_reason = "Open a project first."
+placement = ["palette"]
+clients = "rune"
+note = "Rune only: stashes tracked changes after the live-session confirmation."
+
+[[command]]
+id = "git.stash_untracked"
+title = "Stash including untracked"
+category = "git"
+when = ["has_project"]
+unavailable_reason = "Open a project first."
+placement = ["palette"]
+clients = "rune"
+note = "Rune only: stashes tracked and untracked changes after the live-session confirmation."
+
+[[command]]
+id = "git.output"
+title = "Git output"
+category = "git"
+when = ["has_project"]
+unavailable_reason = "Open a project first."
+placement = ["palette"]
+clients = "rune"
+note = "Rune only: shows the last Git commands Nexus ran for this worktree with exit code, duration, output and Copy."
+
+[[command]]
+id = "git.checkout_remote"
+title = "Checkout remote branch"
+category = "git"
+when = ["has_project"]
+unavailable_reason = "Open a project first."
+placement = ["palette"]
+clients = "rune"
+note = "Rune only: creates and switches to a tracking local branch for a remote-tracking branch."
+
+[[command]]
 id = "git.fetch"
 title = "Fetch"
 category = "git"
