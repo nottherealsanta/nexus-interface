@@ -23,7 +23,7 @@ terms = [
   # session state (the session shown in the centre column)
   "session.idle", "session.busy", "session.interrupted", "dictation.recording",
   "session.archived", "session.child", "session.in_worktree", "session.linked_worktree",
-  "session.continued",
+  "session.continued", "session.handoff_active", "session.handoff_stopped",
   # waiting for user input
   "has_waiting", "waiting.approval", "waiting.question", "waiting.multiple",
   # composer and queue
@@ -157,6 +157,12 @@ id = "dictation"
 when = ["dictation.recording"]
 action = "voice.dictate"
 note = "Cancel dictation: stop the microphone and discard the live and final transcript, leaving the draft as the user typed it. Any other key in the composer stops dictation and keeps the words (Enter also sends). Overlays take Esc first."
+
+[[keymap.escape]]
+id = "handoff_stop"
+when = ["session.handoff_active"]
+action = "session.handoff_stop"
+note = "Stop the user-started compaction before it creates a new session. While stopping a repeat Esc does nothing; it never interrupts a turn or clears the draft. Automatic compaction is unaffected."
 
 [[keymap.escape]]
 id = "interrupt"
@@ -2251,6 +2257,28 @@ when = ["has_session", "session.idle"]
 unavailable_reason = "Hand-off needs an idle session."
 placement = ["palette", "header"]
 note = "POST /api/session/{id}/handoff: Core writes a summary, starts a new root session of the same agent that begins with it and the client opens it. Core also does this by itself after a turn that fills [context] handoff_percent (event session.handoff, reason auto). The continued session shows the summary as a 3-line box; Enter or a click opens all of it."
+
+[[command]]
+id = "session.handoff_stop"
+title = "Stop compaction"
+category = "session"
+keys = { tui = "esc", nsh = "esc" }
+key_context = "escape_chain"
+when = ["session.handoff_active"]
+unavailable_reason = "No user-started compaction is running."
+placement = ["timeline"]
+clients = "both"
+note = "Stop the user-started /compact before it creates a new session (POST /api/session/{id}/handoff/{handoff_id}/stop). Esc in that session does the same. While stopping it is disabled and repeat Esc does nothing; it never interrupts a turn or changes the draft."
+
+[[command]]
+id = "session.handoff_remove"
+title = "Remove stopped compaction"
+category = "session"
+when = ["session.handoff_stopped"]
+unavailable_reason = "No stopped compaction entry to remove."
+placement = ["timeline"]
+clients = "both"
+note = "Remove only the stopped compaction entry from the timeline (POST /api/session/{id}/handoff/{handoff_id}/remove). The session's context and other entries are unchanged."
 
 [[command]]
 id = "session.open_origin"

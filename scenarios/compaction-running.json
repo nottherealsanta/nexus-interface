@@ -1,0 +1,51 @@
+{
+  "description": "A user-started compaction is writing its summary: the timeline entry offers Stop, and Esc stops it without interrupting a turn or clearing the draft.",
+  "session": "ses_compact",
+  "handoff_id": "hnd_compact_1",
+  "started_at": 120.0,
+  "labels": {
+    "running": "Compacting · a new session opens soon",
+    "stopping": "Stopping…",
+    "stopped": "Compaction stopped",
+    "stop": "Stop",
+    "remove": "Remove"
+  },
+  "messages": [
+    {"id": "c1", "session_id": "ses_compact", "seq": 1, "created": 100.0, "role": "user", "parts": [{"type": "text", "text": "Summarise the work we have done so far."}]},
+    {"id": "c2", "session_id": "ses_compact", "seq": 2, "created": 101.0, "role": "assistant", "parts": [{"type": "text", "text": "The loader now retries failed uploads."}]}
+  ],
+  "session_running": {
+    "id": "ses_compact",
+    "project_id": "prj_1",
+    "title": "Retry uploads",
+    "agent": "build",
+    "status": "idle",
+    "handing_off": true,
+    "handoff": {"id": "hnd_compact_1", "reason": "user", "status": "running", "started_at": 120.0},
+    "stopped_handoffs": []
+  },
+  "session_stopping": {
+    "id": "ses_compact",
+    "project_id": "prj_1",
+    "title": "Retry uploads",
+    "agent": "build",
+    "status": "idle",
+    "handing_off": true,
+    "handoff": {"id": "hnd_compact_1", "reason": "user", "status": "stopping", "started_at": 120.0},
+    "stopped_handoffs": []
+  },
+  "session_auto": {
+    "id": "ses_compact",
+    "project_id": "prj_1",
+    "title": "Retry uploads",
+    "agent": "build",
+    "status": "idle",
+    "handing_off": true,
+    "handoff": {"id": "hnd_compact_auto", "reason": "auto", "status": "running", "started_at": 120.0},
+    "stopped_handoffs": []
+  },
+  "events": [
+    {"id": 20, "type": "session.handoff_started", "session_id": "ses_compact", "time": 120.0, "data": {"handoff_id": "hnd_compact_1", "reason": "user", "started_at": 120.0}},
+    {"id": 21, "type": "session.handoff_stopping", "session_id": "ses_compact", "time": 121.0, "data": {"handoff_id": "hnd_compact_1"}}
+  ]
+}
