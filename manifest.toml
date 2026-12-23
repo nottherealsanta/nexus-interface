@@ -3509,6 +3509,36 @@ clients = "nsh"
 note = "Rune only: switches the active diff between side-by-side and inline; the choice is remembered on this client."
 
 [[command]]
+id = "diff.compare_with"
+title = "Compare with…"
+category = "git"
+when = ["has_project"]
+unavailable_reason = "Open a file first."
+placement = ["palette", "row_menu"]
+clients = "nsh"
+note = "Rune only: compare the active or selected file's working copy against another workspace file or an absolute host path."
+
+[[command]]
+id = "diff.compare_head"
+title = "Compare with HEAD"
+category = "git"
+when = ["has_project"]
+unavailable_reason = "Open a file first."
+placement = ["palette", "row_menu"]
+clients = "nsh"
+note = "Rune only: compare the active or selected file's working copy with its HEAD version."
+
+[[command]]
+id = "diff.compare_ref"
+title = "Compare with branch or commit…"
+category = "git"
+when = ["has_project"]
+unavailable_reason = "Open a file first."
+placement = ["palette", "row_menu"]
+clients = "nsh"
+note = "Rune only: compare the active or selected file's working copy with a branch, tag or commit."
+
+[[command]]
 id = "composer.attach"
 title = "Attach file or image"
 category = "composer"
