@@ -2156,11 +2156,11 @@ id = "session.search"
 title = "Search sessions"
 category = "session"
 slash = "search"
-keys = { tui = "ctrl+f", nsh = "cmd+shift+f" }
+keys = { tui = "ctrl+f" }
 key_context = "sidebar.sessions"
 when = ["always"]
 placement = ["palette", "sidebar"]
-note = "Opens the sessions switcher with search focused (the Sessions list on mobile). /search <text> prefills the query. Matches titles and user messages only (Core index)."
+note = "Opens the sessions switcher with search focused (the Sessions list on mobile). /search <text> prefills the query. Matches titles and user messages only (Core index). TUI: ctrl+f; Rune uses cmd+shift+f for Find in Files, so Rune reaches this from the palette, the Sessions search button (cmd+k) and /search."
 
 [[command]]
 id = "session.tab_close"
@@ -3122,6 +3122,18 @@ unavailable_reason = "No file is open."
 placement = ["panel", "palette"]
 clients = "nsh"
 note = "Rune only: moves the editor cursor to a line number."
+
+[[command]]
+id = "editor.find_in_files"
+title = "Find in Files"
+category = "editor"
+keys = { nsh = "cmd+shift+f" }
+key_context = "global"
+when = ["has_project"]
+unavailable_reason = "Open a project first."
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: opens the Search view in the left sidebar, seeded from the editor selection when there is one. Results are grouped by file; activating one opens the file at its line and column."
 
 [[command]]
 id = "editor.replace"
