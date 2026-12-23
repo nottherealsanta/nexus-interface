@@ -23,7 +23,7 @@ terms = [
   # session state (the session shown in the centre column)
   "session.idle", "session.busy", "session.interrupted", "dictation.recording",
   "session.archived", "session.child", "session.in_worktree", "session.linked_worktree",
-  "session.continued",
+  "session.continued", "session.handoff_active", "session.handoff_stopped",
   # waiting for user input
   "has_waiting", "waiting.approval", "waiting.question", "waiting.multiple",
   # composer and queue
@@ -87,6 +87,7 @@ contexts = [
   "global", "composer", "composer_busy", "timeline", "turn", "tool", "card",
   "waiting", "sidebar", "sidebar.sessions", "sidebar.files",
   "sidebar.projects", "sidebar.git", "editor", "drawer", "dialog",
+  "diff",
   "manager.listening", "manager.card",
   "inspector", "terminal", "recorder_detail", "escape_chain",
 ]
@@ -157,6 +158,12 @@ id = "dictation"
 when = ["dictation.recording"]
 action = "voice.dictate"
 note = "Cancel dictation: stop the microphone and discard the live and final transcript, leaving the draft as the user typed it. Any other key in the composer stops dictation and keeps the words (Enter also sends). Overlays take Esc first."
+
+[[keymap.escape]]
+id = "handoff_stop"
+when = ["session.handoff_active"]
+action = "session.handoff_stop"
+note = "Stop the user-started compaction before it creates a new session. While stopping a repeat Esc does nothing; it never interrupts a turn or clears the draft. Automatic compaction is unaffected."
 
 [[keymap.escape]]
 id = "interrupt"
@@ -314,7 +321,7 @@ search_key = "/"
 
 [[settings.rail]]
 label = "App"
-sections = ["appearance", "keybindings", "notifications"]
+sections = ["appearance", "editor", "keybindings", "notifications"]
 
 [[settings.rail]]
 label = "Agents & models"
@@ -480,6 +487,58 @@ clients = "both"
 default = false
 command = "sessions.automation_filter"
 note = "Keeps finished automation runs in the session list; working and waiting runs always show."
+
+[[settings.section]]
+id = "editor"
+label = "Editor"
+note = "How files open and save."
+
+[[settings.section.row]]
+id = "editor.auto_save"
+label = "Auto-save"
+kind = "choice"
+scope = "client"
+clients = "nsh"
+default = "off"
+options = ["off", "after delay", "on focus change"]
+note = "Save edited files automatically. A file that changed on disk is never overwritten."
+
+[[settings.section.row]]
+id = "editor.trim_trailing_whitespace"
+label = "Trim trailing whitespace on save"
+kind = "toggle"
+scope = "client"
+clients = "nsh"
+default = false
+note = "Strip trailing spaces and tabs from every line when saving a source file."
+
+[[settings.section.row]]
+id = "editor.final_newline"
+label = "Final newline on save"
+kind = "toggle"
+scope = "client"
+clients = "nsh"
+default = false
+note = "Ensure a saved source file ends with its line ending."
+
+[[settings.section.row]]
+id = "editor.indent_guides"
+label = "Indentation guides"
+kind = "toggle"
+scope = "client"
+clients = "nsh"
+default = true
+note = "Show subtle vertical guides at the leading whitespace's indentation stops."
+
+[[settings.section.row]]
+id = "editor.default_markdown_view"
+label = "Default Markdown view"
+kind = "choice"
+scope = "client"
+clients = "nsh"
+default = "rich"
+options = ["live", "rich"]
+note = "The view new Markdown files open in; Source stays available in each file."
 
 [[settings.section]]
 id = "providers"
@@ -1865,6 +1924,61 @@ unavailable_reason = "There is no group below."
 placement = ["palette"]
 
 [[command]]
+id = "layout.tab_close_others"
+title = "Close other tabs"
+category = "navigation"
+when = ["layout.tab_active"]
+unavailable_reason = "Open a tab first."
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: closes every tab in the focused group except the active one (also the tab context menu). Dirty files ask once for the whole batch with a list of them; nothing is closed until confirmed."
+
+[[command]]
+id = "layout.tab_close_right"
+title = "Close tabs to the right"
+category = "navigation"
+when = ["layout.tab_active"]
+unavailable_reason = "Open a tab first."
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: closes every tab to the right of the active tab in the focused group (also the tab context menu), with the same batch dirty guard as Close other tabs."
+
+[[command]]
+id = "layout.tab_reopen"
+title = "Reopen closed tab"
+category = "navigation"
+keys = { nsh = "cmd+shift+t" }
+key_context = "global"
+when = ["always"]
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: restores the most recently closed file, diff or session tab at its old group and position (pinned). Repeated presses walk back through the last 20."
+
+[[command]]
+id = "layout.tab_mru_next"
+title = "Switch to next recent tab"
+category = "navigation"
+keys = { nsh = "ctrl+tab" }
+key_context = "global"
+when = ["layout.tab_active"]
+unavailable_reason = "Open a tab first."
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: switches the focused group to its next most-recently-used tab. Repeated presses walk the same frozen MRU order until the walk settles."
+
+[[command]]
+id = "layout.tab_mru_prev"
+title = "Switch to previous recent tab"
+category = "navigation"
+keys = { nsh = "ctrl+shift+tab" }
+key_context = "global"
+when = ["layout.tab_active"]
+unavailable_reason = "Open a tab first."
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: the reverse of Switch to next recent tab."
+
+[[command]]
 id = "layout.tab_close"
 title = "Close tab"
 category = "navigation"
@@ -2086,11 +2200,11 @@ id = "session.search"
 title = "Search sessions"
 category = "session"
 slash = "search"
-keys = { tui = "ctrl+f", nsh = "cmd+shift+f" }
+keys = { tui = "ctrl+f" }
 key_context = "sidebar.sessions"
 when = ["always"]
 placement = ["palette", "sidebar"]
-note = "Opens the sessions switcher with search focused (the Sessions list on mobile). /search <text> prefills the query. Matches titles and user messages only (Core index)."
+note = "Opens the sessions switcher with search focused (the Sessions list on mobile). /search <text> prefills the query. Matches titles and user messages only (Core index). TUI: ctrl+f; Rune uses cmd+shift+f for Find in Files, so Rune reaches this from the palette, the Sessions search button (cmd+k) and /search."
 
 [[command]]
 id = "session.tab_close"
@@ -2181,6 +2295,28 @@ when = ["has_session", "session.idle"]
 unavailable_reason = "Hand-off needs an idle session."
 placement = ["palette", "header"]
 note = "POST /api/session/{id}/handoff: Core writes a summary, starts a new root session of the same agent that begins with it and the client opens it. Core also does this by itself after a turn that fills [context] handoff_percent (event session.handoff, reason auto). The continued session shows the summary as a 3-line box; Enter or a click opens all of it."
+
+[[command]]
+id = "session.handoff_stop"
+title = "Stop compaction"
+category = "session"
+keys = { tui = "esc", nsh = "esc" }
+key_context = "escape_chain"
+when = ["session.handoff_active"]
+unavailable_reason = "No user-started compaction is running."
+placement = ["timeline"]
+clients = "both"
+note = "Stop the user-started /compact before it creates a new session (POST /api/session/{id}/handoff/{handoff_id}/stop). Esc in that session does the same. While stopping it is disabled and repeat Esc does nothing; it never interrupts a turn or changes the draft."
+
+[[command]]
+id = "session.handoff_remove"
+title = "Remove stopped compaction"
+category = "session"
+when = ["session.handoff_stopped"]
+unavailable_reason = "No stopped compaction entry to remove."
+placement = ["timeline"]
+clients = "both"
+note = "Remove only the stopped compaction entry from the timeline (POST /api/session/{id}/handoff/{handoff_id}/remove). The session's context and other entries are unchanged."
 
 [[command]]
 id = "session.open_origin"
@@ -2999,6 +3135,17 @@ unavailable_reason = "Focus a project first."
 placement = ["sidebar"]
 
 [[command]]
+id = "editor.save_all"
+title = "Save all files"
+category = "editor"
+keys = { nsh = "cmd+alt+s" }
+key_context = "global"
+when = ["always"]
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: saves every file tab with unsaved changes, each through the revisioned save. A file that changed on disk is refused through the stale-save conflict and stays unsaved."
+
+[[command]]
 id = "editor.save"
 title = "Save file"
 category = "editor"
@@ -3043,6 +3190,18 @@ clients = "nsh"
 note = "Rune only: moves the editor cursor to a line number."
 
 [[command]]
+id = "editor.find_in_files"
+title = "Find in Files"
+category = "editor"
+keys = { nsh = "cmd+shift+f" }
+key_context = "global"
+when = ["has_project"]
+unavailable_reason = "Open a project first."
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: opens the Search view in the left sidebar, seeded from the editor selection when there is one. Results are grouped by file; activating one opens the file at its line and column."
+
+[[command]]
 id = "editor.replace"
 title = "Replace in File"
 category = "editor"
@@ -3053,6 +3212,160 @@ unavailable_reason = "No file is open."
 placement = ["panel", "palette"]
 clients = "nsh"
 note = "Rune only: opens replace in the current file."
+
+[[command]]
+id = "editor.next_occurrence"
+title = "Add next occurrence to selection"
+category = "editor"
+keys = { nsh = "cmd+d" }
+key_context = "editor"
+when = ["panel.file"]
+unavailable_reason = "No file is open."
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: selects the word under the caret, then adds the next occurrence to a multi-cursor selection."
+
+[[command]]
+id = "editor.add_cursor_above"
+title = "Add cursor above"
+category = "editor"
+keys = { nsh = "cmd+alt+up" }
+key_context = "editor"
+when = ["panel.file"]
+unavailable_reason = "No file is open."
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: adds a caret one line above the topmost caret."
+
+[[command]]
+id = "editor.add_cursor_below"
+title = "Add cursor below"
+category = "editor"
+keys = { nsh = "cmd+alt+down" }
+key_context = "editor"
+when = ["panel.file"]
+unavailable_reason = "No file is open."
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: adds a caret one line below the bottommost caret."
+
+[[command]]
+id = "editor.move_line_up"
+title = "Move line up"
+category = "editor"
+keys = { nsh = "alt+up" }
+key_context = "editor"
+when = ["panel.file"]
+unavailable_reason = "No file is open."
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: moves the selected lines (or the caret line) up, keeping CRLF and carets."
+
+[[command]]
+id = "editor.move_line_down"
+title = "Move line down"
+category = "editor"
+keys = { nsh = "alt+down" }
+key_context = "editor"
+when = ["panel.file"]
+unavailable_reason = "No file is open."
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: moves the selected lines (or the caret line) down, keeping CRLF and carets."
+
+[[command]]
+id = "editor.duplicate_line_up"
+title = "Duplicate line up"
+category = "editor"
+keys = { nsh = "alt+shift+up" }
+key_context = "editor"
+when = ["panel.file"]
+unavailable_reason = "No file is open."
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: duplicates the selected lines above and moves the carets to the copy."
+
+[[command]]
+id = "editor.duplicate_line_down"
+title = "Duplicate line down"
+category = "editor"
+keys = { nsh = "alt+shift+down" }
+key_context = "editor"
+when = ["panel.file"]
+unavailable_reason = "No file is open."
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: duplicates the selected lines below and moves the carets to the copy."
+
+[[command]]
+id = "editor.toggle_comment"
+title = "Toggle comment"
+category = "editor"
+keys = { nsh = "cmd+/" }
+key_context = "editor"
+when = ["panel.file"]
+unavailable_reason = "No file is open."
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: toggles the line or block comment for the file's language. The global help shortcut ⌘/ still works outside a focused editor."
+
+[[command]]
+id = "editor.toggle_word_wrap"
+title = "Toggle word wrap"
+category = "editor"
+keys = { nsh = "alt+z" }
+key_context = "editor"
+when = ["panel.file"]
+unavailable_reason = "No file is open."
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: toggles wrapping of long lines in the source editor."
+
+[[command]]
+id = "editor.toggle_whitespace"
+title = "Toggle whitespace marks"
+category = "editor"
+keys = { nsh = "alt+shift+z" }
+key_context = "editor"
+when = ["panel.file"]
+unavailable_reason = "No file is open."
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: shows or hides subtle background marks over spaces and tabs."
+
+[[command]]
+id = "editor.indent"
+title = "Indent selection"
+category = "editor"
+keys = { nsh = "tab" }
+key_context = "editor"
+when = ["panel.file"]
+unavailable_reason = "No file is open."
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: indents the selected lines with the editor's spaces/tabs setting."
+
+[[command]]
+id = "editor.outdent"
+title = "Outdent selection"
+category = "editor"
+keys = { nsh = "shift+tab" }
+key_context = "editor"
+when = ["panel.file"]
+unavailable_reason = "No file is open."
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: removes one indentation unit from the selected lines."
+
+[[command]]
+id = "editor.settings"
+title = "Open editor settings"
+category = "editor"
+when = ["panel.file"]
+unavailable_reason = "No file is open."
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: opens the editor gear strip; trim trailing whitespace, final newline, indentation guides and the default Markdown view are also in Settings › Editor and stay in sync."
 
 [[command]]
 id = "editor.preview"
@@ -3197,6 +3510,70 @@ key_context = "sidebar.git"
 when = ["focus.git_file"]
 unavailable_reason = "Focus a changed file first."
 placement = ["sidebar"]
+
+[[command]]
+id = "diff.next_change"
+title = "Next change"
+category = "git"
+keys = { nsh = "f7" }
+key_context = "diff"
+when = ["panel.diff"]
+unavailable_reason = "Open a diff first."
+placement = ["palette", "header"]
+clients = "nsh"
+note = "Rune only: next change in the active diff tab; the TUI keeps F7 for @path insertion."
+
+[[command]]
+id = "diff.prev_change"
+title = "Previous change"
+category = "git"
+keys = { nsh = "shift+f7" }
+key_context = "diff"
+when = ["panel.diff"]
+unavailable_reason = "Open a diff first."
+placement = ["palette", "header"]
+clients = "nsh"
+note = "Rune only: previous change in the active diff tab."
+
+[[command]]
+id = "diff.toggle_style"
+title = "Toggle side-by-side diff"
+category = "git"
+when = ["panel.diff"]
+unavailable_reason = "Open a diff first."
+placement = ["palette", "header"]
+clients = "nsh"
+note = "Rune only: switches the active diff between side-by-side and inline; the choice is remembered on this client."
+
+[[command]]
+id = "diff.compare_with"
+title = "Compare with…"
+category = "git"
+when = ["has_project"]
+unavailable_reason = "Open a file first."
+placement = ["palette", "row_menu"]
+clients = "nsh"
+note = "Rune only: compare the active or selected file's working copy against another workspace file or an absolute host path."
+
+[[command]]
+id = "diff.compare_head"
+title = "Compare with HEAD"
+category = "git"
+when = ["has_project"]
+unavailable_reason = "Open a file first."
+placement = ["palette", "row_menu"]
+clients = "nsh"
+note = "Rune only: compare the active or selected file's working copy with its HEAD version."
+
+[[command]]
+id = "diff.compare_ref"
+title = "Compare with branch or commit…"
+category = "git"
+when = ["has_project"]
+unavailable_reason = "Open a file first."
+placement = ["palette", "row_menu"]
+clients = "nsh"
+note = "Rune only: compare the active or selected file's working copy with a branch, tag or commit."
 
 [[command]]
 id = "composer.attach"
