@@ -34,7 +34,7 @@ terms = [
   "focus.code_block", "focus.file", "focus.file_entry", "focus.project", "focus.session_row",
   "focus.child_card", "focus.git_file",
   # views and overlays
-  "panel.file", "panel.diff", "editor.dirty", "editor.readonly", "editor.markdown", "overlay.open", "dialog.open", "alert.open",
+  "panel.file", "panel.diff", "panel.git_diff", "editor.dirty", "editor.readonly", "editor.markdown", "overlay.open", "dialog.open", "alert.open",
   "drawer.open", "layout.narrow",
   # tabs and splits (plan 45, docs/layout.md): about the focused group
   "layout.tab_active", "layout.split_multiple", "layout.can_join_right", "layout.can_join_down",
@@ -3539,6 +3539,36 @@ category = "git"
 when = ["focus.git_file"]
 unavailable_reason = "Open a project or select a changed file first."
 placement = ["palette", "row_menu"]
+
+[[command]]
+id = "git.stage_selection"
+title = "Stage selected lines"
+category = "git"
+clients = "rune"
+when = ["panel.git_diff"]
+unavailable_reason = "Select changed lines in a Git diff tab first."
+placement = ["palette"]
+note = "Stage the selected '+'/'-' lines of an unstaged Git diff section by line action. Click changed lines in the diff to select them; commands are available only in a Git diff tab."
+
+[[command]]
+id = "git.unstage_selection"
+title = "Unstage selected lines"
+category = "git"
+clients = "rune"
+when = ["panel.git_diff"]
+unavailable_reason = "Select changed lines in a Git diff tab first."
+placement = ["palette"]
+note = "Unstage the selected '+'/'-' lines of a staged Git diff section by line action. Click changed lines in the diff to select them; commands are available only in a Git diff tab."
+
+[[command]]
+id = "git.discard_selection"
+title = "Discard selected lines"
+category = "git"
+clients = "rune"
+when = ["panel.git_diff"]
+unavailable_reason = "Select changed lines in a Git diff tab first."
+placement = ["palette"]
+note = "Discard the selected '+'/'-' lines of an unstaged Git diff section (with confirmation; never touches the index). Refused while the file has unsaved editor edits."
 
 [[command]]
 id = "git.commit"
