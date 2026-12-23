@@ -550,6 +550,15 @@ clients = "rune"
 default = false
 note = "Expands and scrolls the Files tree to the active file without taking focus."
 
+[[settings.section.row]]
+id = "editor.blame"
+label = "Line blame"
+kind = "toggle"
+scope = "client"
+clients = "rune"
+default = false
+note = "Shows who last changed the caret's line, after its text."
+
 [[settings.section]]
 id = "providers"
 label = "Providers"
@@ -3635,6 +3644,16 @@ when = ["panel.git_diff"]
 unavailable_reason = "Select changed lines in a Git diff tab first."
 placement = ["palette"]
 note = "Discard the selected '+'/'-' lines of an unstaged Git diff section (with confirmation; never touches the index). Refused while the file has unsaved editor edits."
+
+[[command]]
+id = "git.toggle_blame"
+title = "Toggle line blame"
+category = "git"
+clients = "rune"
+when = ["panel.file"]
+unavailable_reason = "No file is open."
+placement = ["palette"]
+note = "Shows the author, age and subject of the commit behind the caret's line in the file editor."
 
 [[command]]
 id = "git.commit"
