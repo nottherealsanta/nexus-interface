@@ -29,7 +29,7 @@ terms = [
   # composer and queue
   "composer.has_text", "composer.empty", "has_queued",
   # timeline and focus
-  "timeline.scrolled_up", "timeline.has_older", "tool.output_clipped_in_ui",
+  "timeline.scrolled_up", "timeline.has_older", "tool.output_clipped_in_ui", "timeline.selection",
   "focus.turn", "focus.tool", "focus.user_message", "focus.assistant_block",
   "focus.code_block", "focus.file", "focus.file_entry", "focus.project", "focus.session_row",
   "focus.child_card", "focus.git_file",
@@ -2883,6 +2883,19 @@ key_context = "timeline"
 when = ["has_turns"]
 unavailable_reason = "No turns yet."
 placement = ["palette", "timeline"]
+
+[[command]]
+id = "timeline.quote_selection"
+title = "Quote selection in composer"
+category = "timeline"
+clients = "rune"
+keys = { nsh = "cmd+shift+." }
+key_aliases = { nsh = ["cmd+shift+>"] }
+key_context = "global"
+when = ["timeline.selection"]
+unavailable_reason = "Select text in the timeline first."
+placement = ["palette"]
+note = "Rune only: selecting text in the timeline shows a quote button at the selection's top right; this shortcut (also in the palette) adds the selected text to that session's composer as a Markdown quote."
 
 [[command]]
 id = "copy.assistant_block"
