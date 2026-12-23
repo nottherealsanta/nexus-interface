@@ -595,6 +595,25 @@ command = "tools.configure"
 note = "Choose which tools new sessions can use; existing sessions keep theirs."
 
 [[settings.section.row]]
+id = "tools.ripgrep_status"
+label = "ripgrep"
+group = "File search"
+kind = "info"
+scope = "core"
+clients = "both"
+note = "Nexus uses ripgrep for file searches when it is installed."
+
+[[settings.section.row]]
+id = "tools.ripgrep_copy"
+label = "Copy install command"
+group = "File search"
+kind = "action"
+scope = "client"
+clients = "both"
+command = "tools.copy_ripgrep"
+note = "Copies the install command for ripgrep to the clipboard; Nexus does not run it."
+
+[[settings.section.row]]
 id = "tools.search_status"
 label = "Web search service"
 group = "Web search"
@@ -2656,6 +2675,14 @@ slash = "tools"
 when = ["has_project"]
 unavailable_reason = "Open a project first."
 placement = ["palette", "sidebar"]
+
+[[command]]
+id = "tools.copy_ripgrep"
+title = "Copy ripgrep install command"
+category = "tools"
+when = ["always"]
+placement = ["settings"]
+note = "Copies the install command Core chose for this machine to the clipboard; Nexus does not run it."
 
 [[command]]
 id = "skills.configure"
