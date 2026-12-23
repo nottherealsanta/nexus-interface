@@ -3055,6 +3055,160 @@ clients = "nsh"
 note = "Rune only: opens replace in the current file."
 
 [[command]]
+id = "editor.next_occurrence"
+title = "Add next occurrence to selection"
+category = "editor"
+keys = { nsh = "cmd+d" }
+key_context = "editor"
+when = ["panel.file"]
+unavailable_reason = "No file is open."
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: selects the word under the caret, then adds the next occurrence to a multi-cursor selection."
+
+[[command]]
+id = "editor.add_cursor_above"
+title = "Add cursor above"
+category = "editor"
+keys = { nsh = "cmd+alt+up" }
+key_context = "editor"
+when = ["panel.file"]
+unavailable_reason = "No file is open."
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: adds a caret one line above the topmost caret."
+
+[[command]]
+id = "editor.add_cursor_below"
+title = "Add cursor below"
+category = "editor"
+keys = { nsh = "cmd+alt+down" }
+key_context = "editor"
+when = ["panel.file"]
+unavailable_reason = "No file is open."
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: adds a caret one line below the bottommost caret."
+
+[[command]]
+id = "editor.move_line_up"
+title = "Move line up"
+category = "editor"
+keys = { nsh = "alt+up" }
+key_context = "editor"
+when = ["panel.file"]
+unavailable_reason = "No file is open."
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: moves the selected lines (or the caret line) up, keeping CRLF and carets."
+
+[[command]]
+id = "editor.move_line_down"
+title = "Move line down"
+category = "editor"
+keys = { nsh = "alt+down" }
+key_context = "editor"
+when = ["panel.file"]
+unavailable_reason = "No file is open."
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: moves the selected lines (or the caret line) down, keeping CRLF and carets."
+
+[[command]]
+id = "editor.duplicate_line_up"
+title = "Duplicate line up"
+category = "editor"
+keys = { nsh = "alt+shift+up" }
+key_context = "editor"
+when = ["panel.file"]
+unavailable_reason = "No file is open."
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: duplicates the selected lines above and moves the carets to the copy."
+
+[[command]]
+id = "editor.duplicate_line_down"
+title = "Duplicate line down"
+category = "editor"
+keys = { nsh = "alt+shift+down" }
+key_context = "editor"
+when = ["panel.file"]
+unavailable_reason = "No file is open."
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: duplicates the selected lines below and moves the carets to the copy."
+
+[[command]]
+id = "editor.toggle_comment"
+title = "Toggle comment"
+category = "editor"
+keys = { nsh = "cmd+/" }
+key_context = "editor"
+when = ["panel.file"]
+unavailable_reason = "No file is open."
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: toggles the line or block comment for the file's language. The global help shortcut ⌘/ still works outside a focused editor."
+
+[[command]]
+id = "editor.toggle_word_wrap"
+title = "Toggle word wrap"
+category = "editor"
+keys = { nsh = "alt+z" }
+key_context = "editor"
+when = ["panel.file"]
+unavailable_reason = "No file is open."
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: toggles wrapping of long lines in the source editor."
+
+[[command]]
+id = "editor.toggle_whitespace"
+title = "Toggle whitespace marks"
+category = "editor"
+keys = { nsh = "alt+shift+z" }
+key_context = "editor"
+when = ["panel.file"]
+unavailable_reason = "No file is open."
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: shows or hides subtle background marks over spaces and tabs."
+
+[[command]]
+id = "editor.indent"
+title = "Indent selection"
+category = "editor"
+keys = { nsh = "tab" }
+key_context = "editor"
+when = ["panel.file"]
+unavailable_reason = "No file is open."
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: indents the selected lines with the editor's spaces/tabs setting."
+
+[[command]]
+id = "editor.outdent"
+title = "Outdent selection"
+category = "editor"
+keys = { nsh = "shift+tab" }
+key_context = "editor"
+when = ["panel.file"]
+unavailable_reason = "No file is open."
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: removes one indentation unit from the selected lines."
+
+[[command]]
+id = "editor.settings"
+title = "Open editor settings"
+category = "editor"
+when = ["panel.file"]
+unavailable_reason = "No file is open."
+placement = ["palette"]
+clients = "nsh"
+note = "Rune only: trim trailing whitespace and final newline on save, both off by default."
+
+[[command]]
 id = "editor.preview"
 title = "Toggle Markdown preview"
 category = "editor"
