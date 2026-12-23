@@ -3591,6 +3591,24 @@ unavailable_reason = "Open a project or select a changed file first."
 placement = ["palette", "sidebar"]
 
 [[command]]
+id = "git.history"
+title = "Git history"
+category = "git"
+clients = "rune"
+when = ["has_project"]
+unavailable_reason = "Open a project first."
+placement = ["palette"]
+
+[[command]]
+id = "git.file_history"
+title = "File history"
+category = "git"
+clients = "rune"
+when = ["panel.file"]
+unavailable_reason = "Open a file first."
+placement = ["palette"]
+
+[[command]]
 id = "git.stage"
 title = "Stage"
 category = "git"
