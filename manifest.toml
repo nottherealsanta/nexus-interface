@@ -39,6 +39,7 @@ terms = [
   # tabs and splits (plan 45, docs/layout.md): about the focused group
   "layout.tab_active", "layout.split_multiple", "layout.can_join_right", "layout.can_join_down",
   "layout.has_left", "layout.has_right", "layout.has_up", "layout.has_down",
+  "layout.group_1", "layout.group_2", "layout.group_3", "layout.group_4",
   "terminal.open", "terminal.selected", "terminal.focused", "terminal.controlled",
   # connection and accounts
   "connection.lost", "connection.no_daemon", "core.stale", "provider.signed_in",
@@ -1918,6 +1919,54 @@ unavailable_reason = "There is no group below."
 placement = ["palette"]
 
 [[command]]
+id = "layout.focus_group_1"
+title = "Focus group 1"
+category = "navigation"
+keys = { nsh = "ctrl+1" }
+key_context = "global"
+when = ["layout.group_1"]
+unavailable_reason = "There is no group 1."
+placement = ["palette"]
+clients = "rune"
+note = "Rune only: focuses the first group in reading order (left to right, then top to bottom). Ctrl+1 stays with a focused terminal."
+
+[[command]]
+id = "layout.focus_group_2"
+title = "Focus group 2"
+category = "navigation"
+keys = { nsh = "ctrl+2" }
+key_context = "global"
+when = ["layout.group_2"]
+unavailable_reason = "There is no group 2."
+placement = ["palette"]
+clients = "rune"
+note = "Rune only: focuses the second group in reading order."
+
+[[command]]
+id = "layout.focus_group_3"
+title = "Focus group 3"
+category = "navigation"
+keys = { nsh = "ctrl+3" }
+key_context = "global"
+when = ["layout.group_3"]
+unavailable_reason = "There is no group 3."
+placement = ["palette"]
+clients = "rune"
+note = "Rune only: focuses the third group in reading order."
+
+[[command]]
+id = "layout.focus_group_4"
+title = "Focus group 4"
+category = "navigation"
+keys = { nsh = "ctrl+4" }
+key_context = "global"
+when = ["layout.group_4"]
+unavailable_reason = "There is no group 4."
+placement = ["palette"]
+clients = "rune"
+note = "Rune only: focuses the fourth group in reading order."
+
+[[command]]
 id = "layout.move_left"
 title = "Move tab to group left"
 category = "navigation"
@@ -2049,6 +2098,16 @@ when = ["layout.tab_active"]
 unavailable_reason = "Open a tab first."
 placement = ["palette", "panel"]
 note = "The menu behind the strip's right-end glyph (navigation.layout.group_menu_glyph): Split right, Split down, Join right and Join down (the last two only when possible), Close tab. Also opened by clicking the glyph."
+
+[[command]]
+id = "layout.zen"
+title = "Toggle zen mode"
+category = "navigation"
+leader = ["z"]
+when = ["always"]
+placement = ["palette"]
+clients = "rune"
+note = "Rune only: hides the project rail, both sidebars and the top bar and shows only the focused group. Running it again, or Esc when nothing else handles Esc, restores the exact previous shell state. Never persisted. Hidden approvals or questions stay as a small indicator that leaves zen when clicked."
 
 [[command]]
 id = "sidebar.left.toggle"
