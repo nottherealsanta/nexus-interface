@@ -2,7 +2,9 @@
 
 `manifest.toml` is the single machine-readable source for the screen map,
 commands and settings that the TUI (`nexus-tui/`) and NSH (`nexus-nsh/`) both
-build from. The visual rules are in [design-language.md](design-language.md); the work
+build from. `clients = "rune"` marks rows for Rune and the frozen NSH that the
+TUI does not show (for example the Manager controls Rune keeps and the TUI
+removed). The visual rules are in [design-language.md](design-language.md); the work
 order is [plans/](../plans/README.md). The former prose spec is archived
 (`git show fdb1860:INTERFACE_PLAN.md`). If the manifest and the design language
 disagree, fix both together.
@@ -50,7 +52,7 @@ sessions switcher with its search field focused (the Sessions list on mobile).
 | `when` | Availability: a list of terms, all must hold. `"!term"` negates. |
 | `unavailable_reason` | Shown beside the disabled command; required when `when` is not `["always"]`. Unavailable commands are disabled with this text, never hidden. |
 | `placement` | Where it appears: `palette`, `row_menu`, `header`, `composer`, `sidebar`, `timeline`, `tool_line`, `card`, `toast`, `banner`, `dialog`, `drawer`, `editor`, `settings`, `menu` (native desktop menu). Every command is also reachable from the palette unless the note says otherwise. |
-| `clients` | `both` (default), `tui` or `nsh`. |
+| `clients` | `both` (default), `tui`, `nsh` or `rune` (Rune and the frozen NSH, not the TUI). |
 | `status` | Absent: Core API ready. `blocked_core`: needs a Core increment (Steps 11/11a/12a). `deferred`: deliberately not built. Clients show the unavailable reason. |
 | `note` | Behavior notes for implementers. |
 
@@ -70,7 +72,7 @@ do not receive focus. Both clients show the actual selected section in the right
 Enter focuses it without editing, and Esc restores the browse position. Row fields: `id`
 (prefixed by the section id), `label`, `kind` (`choice toggle number text list
 action info keymap`), `scope` (`core`: read/written through the Core API;
-`client`: per-client view state), `clients` (`both`, `tui`, `nsh`), optional
+`client`: per-client view state), `clients` (`both`, `tui`, `nsh`, `rune`), optional
 `default`, `options`, `command` and `note`. Do not ship a row whose capability
 does not exist yet: remove it instead, and add it back with its control. Row
 order within a section is the display order in both clients; client-only rows

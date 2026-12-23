@@ -28,7 +28,7 @@ TABS = ["sessions", "files", "git"]
 RIGHT = ["context", "inspector"]
 ROW_KINDS = {"choice", "toggle", "number", "text", "list", "action", "info", "keymap"}
 SCOPES = {"core", "client"}
-CLIENTS = {"both", "tui", "nsh"}
+CLIENTS = {"both", "tui", "nsh", "rune"}
 MODS = ["cmd", "ctrl", "alt", "shift"]
 
 
