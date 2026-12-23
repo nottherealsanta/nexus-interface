@@ -484,7 +484,7 @@ note = "Keeps finished automation runs in the session list; working and waiting 
 [[settings.section]]
 id = "editor"
 label = "Editor"
-note = "How files open and save in the Rune editor."
+note = "How files open and save."
 
 [[settings.section.row]]
 id = "editor.auto_save"
@@ -494,7 +494,7 @@ scope = "client"
 clients = "nsh"
 default = "off"
 options = ["off", "after delay", "on focus change"]
-note = "Rune only, off by default. After delay saves 1 second after the last edit; on focus change saves when you switch tab or group or leave the window. Files without a path are never auto-saved, and a stale-save conflict stops auto-save for that file until resolved."
+note = "Save edited files automatically. A file that changed on disk is never overwritten."
 
 [[settings.section]]
 id = "providers"
@@ -1905,8 +1905,7 @@ title = "Reopen closed tab"
 category = "navigation"
 keys = { nsh = "cmd+shift+t" }
 key_context = "global"
-when = ["layout.tab_active"]
-unavailable_reason = "Open a tab first."
+when = ["always"]
 placement = ["palette"]
 clients = "nsh"
 note = "Rune only: restores the most recently closed file, diff or session tab at its old group and position (pinned). Repeated presses walk back through the last 20."
