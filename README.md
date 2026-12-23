@@ -46,7 +46,7 @@ sessions switcher with its search field focused (the Sessions list on mobile).
 | `title` | Palette label, sentence case. |
 | `category` | Palette grouping. |
 | `slash` / `slash_aliases` | Composer `/name` (lower-case letters, optionally separated by hyphens). Same command, same behavior. |
-| `keys` | `{ tui = "ctrl+p", nsh = "cmd+p" }`. Either may be absent (unbound by default). |
+| `keys` | `{ tui = "ctrl+p", nsh = "cmd+shift+p" }`. Either may be absent (unbound by default). |
 | `key_aliases` | Other spellings of the same key, per client: ``{ tui = ["ctrl+shift+`"], nsh = ["ctrl+shift+`"] }``. Use when a medium reports one physical key two ways; aliases resolve to the same command and take part in conflict checks. |
 | `key_context` | Scope for key conflict checks (see `[keymap] contexts`). |
 | `when` | Availability: a list of terms, all must hold. `"!term"` negates. |

@@ -1505,10 +1505,11 @@ lines = [
 id = "palette.open"
 title = "Command palette"
 category = "app"
-keys = { tui = "ctrl+p", nsh = "cmd+p" }
+keys = { tui = "ctrl+p", nsh = "cmd+shift+p" }
 key_context = "global"
 when = ["always"]
 placement = ["header", "menu"]
+note = "Rune moved the command palette to ⌘⇧P when Quick Open took ⌘P; the TUI keeps ctrl+p for the palette and ctrl+shift+p for Markdown preview."
 
 [[command]]
 id = "app.help_keys"
@@ -1520,6 +1521,17 @@ leader = ["shift+/"]
 key_context = "global"
 when = ["always"]
 placement = ["palette", "menu"]
+
+[[command]]
+id = "files.quick_open"
+title = "Quick Open"
+category = "files"
+clients = "rune"
+keys = { nsh = "cmd+p" }
+key_context = "global"
+when = ["always"]
+placement = ["palette", "menu"]
+note = "VS Code-style file picker, Rune only (the TUI keeps ctrl+p for the palette). Empty query lists the focused session's open file tabs then recent files; typing fuzzy-searches workspace files; a leading / or ~ completes host paths (trusted local client only); :line[:col] applies to the chosen file; @ shows that symbols are not available yet; > hands the rest to the command palette. Enter opens a pinned tab, ⌘Enter to the side, Tab completes a path, Esc closes and restores focus."
 
 [[command]]
 id = "app.usage"
