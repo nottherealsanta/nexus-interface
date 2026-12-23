@@ -3371,7 +3371,7 @@ note = "Rune only: opens the editor gear strip; trim trailing whitespace, final 
 id = "editor.preview"
 title = "Toggle Markdown preview"
 category = "editor"
-keys = { tui = "ctrl+shift+p", nsh = "cmd+shift+p" }
+keys = { tui = "ctrl+shift+p", nsh = "cmd+shift+v" }
 key_context = "editor"
 when = ["panel.file", "editor.markdown"]
 unavailable_reason = "No Markdown file is open."
