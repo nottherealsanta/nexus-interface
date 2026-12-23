@@ -540,6 +540,15 @@ default = "rich"
 options = ["live", "rich"]
 note = "The view new Markdown files open in; Source stays available in each file."
 
+[[settings.section.row]]
+id = "editor.auto_reveal"
+label = "Reveal active file in Files"
+kind = "toggle"
+scope = "client"
+clients = "rune"
+default = false
+note = "Expands and scrolls the Files tree to the active file without taking focus."
+
 [[settings.section]]
 id = "providers"
 label = "Providers"
@@ -3025,6 +3034,63 @@ category = "files"
 when = ["has_project"]
 unavailable_reason = "Open a project first."
 placement = ["sidebar", "palette"]
+
+[[command]]
+id = "files.duplicate"
+title = "Duplicate"
+category = "files"
+clients = "rune"
+when = ["focus.file_entry"]
+unavailable_reason = "Select a file or folder first."
+placement = ["row_menu", "palette"]
+note = "Copies the selected file or folder beside itself as “name copy”."
+
+[[command]]
+id = "copy.file_relative_path"
+title = "Copy Relative Path"
+category = "copy"
+clients = "rune"
+when = ["focus.file_entry"]
+unavailable_reason = "Select a file or folder first."
+placement = ["row_menu", "palette"]
+
+[[command]]
+id = "files.collapse_all"
+title = "Collapse all folders"
+category = "files"
+clients = "rune"
+when = ["has_project"]
+unavailable_reason = "Open a project first."
+placement = ["palette"]
+
+[[command]]
+id = "files.open_terminal"
+title = "Open in integrated terminal"
+category = "files"
+clients = "rune"
+when = ["has_project"]
+unavailable_reason = "Open a project first."
+placement = ["row_menu", "palette"]
+note = "Starts a terminal in the selected folder, or in a selected file's folder, inside the workspace."
+
+[[command]]
+id = "files.open_folder"
+title = "Open Folder…"
+category = "files"
+clients = "rune"
+when = ["has_project"]
+unavailable_reason = "Open a project first."
+placement = ["palette"]
+note = "Adds an outside folder as an extra section under the project tree for this session. Trusted local client only."
+
+[[command]]
+id = "files.remove_folder"
+title = "Remove added folder"
+category = "files"
+clients = "rune"
+when = ["has_project"]
+unavailable_reason = "Open a project first."
+placement = ["palette"]
 
 [[command]]
 id = "sessions.scope_toggle"
