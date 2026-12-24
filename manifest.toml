@@ -633,6 +633,25 @@ command = "tools.copy_ripgrep"
 note = "Copies the install command for ripgrep to the clipboard; Nexus does not run it."
 
 [[settings.section.row]]
+id = "tools.lsp_enabled"
+label = "Language servers"
+group = "Language servers"
+kind = "toggle"
+scope = "core"
+clients = "rune"
+note = "Agents can look up definitions, callers and types from code cells. Servers start when first used."
+
+# One row per language, supplied by Core (`GET /api/lsp`).
+[[settings.section.row]]
+id = "tools.lsp_servers"
+label = "Languages"
+group = "Language servers"
+kind = "list"
+scope = "core"
+clients = "rune"
+note = "Each language's server, its state and its switch."
+
+[[settings.section.row]]
 id = "tools.search_status"
 label = "Web search service"
 group = "Web search"
