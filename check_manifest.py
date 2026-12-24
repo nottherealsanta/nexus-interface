@@ -28,6 +28,8 @@ TABS = ["sessions", "files", "git"]
 RIGHT = ["context", "inspector"]
 ROW_KINDS = {"choice", "toggle", "number", "text", "list", "action", "info", "keymap"}
 SCOPES = {"core", "client"}
+# Rows named for their Core config key rather than their section.
+CONFIG_KEY_ROWS = {("tools", "lsp.enabled")}
 CLIENTS = {"both", "tui", "nsh", "rune"}
 MODS = ["cmd", "ctrl", "alt", "shift"]
 
@@ -303,7 +305,7 @@ def main() -> int:
             if rid in rows_seen:
                 err(f"duplicate settings row id {rid!r}")
             rows_seen.add(rid)
-            if not rid.startswith(s["id"] + "."):
+            if not rid.startswith(s["id"] + ".") and (s["id"], rid) not in CONFIG_KEY_ROWS:
                 err(f"settings row {rid}: id must start with {s['id']}.")
             for req in ("label", "kind", "scope", "clients"):
                 if req not in r:
