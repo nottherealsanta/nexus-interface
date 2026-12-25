@@ -1727,6 +1727,15 @@ placement = ["palette"]
 note = "Does nothing on the first step."
 
 [[command]]
+id = "attention.open"
+title = "Needs me"
+category = "navigation"
+when = ["always"]
+placement = ["palette", "header"]
+clients = "rune"
+note = "Core's attention across projects: waiting, failed, finished, ready for review (GET /api/attention; mark seen with POST /api/attention/seen). No shortcut."
+
+[[command]]
 id = "notifications.open"
 title = "Notifications"
 category = "notifications"
